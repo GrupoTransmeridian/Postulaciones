@@ -6,7 +6,7 @@ window.EMPRESAS={
  'antares-logistics':{name:'GT Antares Logistics',lineX:822,c:{ink:'#003ad7',loc:'#003ad7',band:'#ecff5e',strip:'#003ad7',pill:'#b2d2e5'},
    fotos:[{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',prov:true,crop:{zoom:1,fx:.5,fy:.25}}]},
  'transportes-meridian':{name:'GT Transportes Meridian',lineX:722.26,c:{ink:'#003ad7',loc:'#003ad7',band:'#98bafa',strip:'#003ad7',pill:'#b2d2e5'},
-   fotos:[{id:'conductor',label:'Conductor',src:null,crop:{zoom:1,fx:.5,fy:.3}},{id:'operativo',label:'Operativo',src:'operativo.jpg',prov:true,crop:{zoom:1.08,fx:.53,fy:0}},{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',prov:true,crop:{zoom:1,fx:.5,fy:.25}}]},
+   fotos:[{id:'conductor',label:'Conductor',src:'conductor.jpg',crop:{zoom:1,fx:.5,fy:.15}},{id:'operativo',label:'Operativo',src:'operativo.jpg',prov:true,crop:{zoom:1.08,fx:.53,fy:0}},{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',prov:true,crop:{zoom:1,fx:.5,fy:.25}}]},
  'mercator-peru':{name:'Mercator Perú',lineX:799.13,c:{ink:'#ce0028',loc:'#9a0000',band:'#fd7386',strip:'#9a0000',pill:'#ffa4b3'},
    fotos:[{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',prov:true,crop:{zoom:1,fx:.5,fy:.25}}]},
  'contrans':{name:'GT Contrans',lineX:790.87,c:{ink:'#003ad7',loc:'#003ad7',band:'#76f0eb',strip:'#003ad7',pill:'#b2d2e5'},
