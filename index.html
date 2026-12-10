@@ -28,8 +28,7 @@ h1,h2,.btn,.seg button{font-family:Archivo,system-ui,sans-serif}
 .top span{opacity:.75;font-size:14px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,36px) max(4vw,16px);max-width:1320px;margin:0 auto;align-items:start}
 .stage{position:sticky;top:16px}
-#cv{width:100%;aspect-ratio:1;display:block;border-radius:6px;box-shadow:0 18px 50px -18px rgba(0,30,120,.45);background:#fff;touch-action:none;cursor:grab}
-#cv.drag{cursor:grabbing}
+#cv{width:100%;aspect-ratio:1;display:block;border-radius:6px;box-shadow:0 18px 50px -18px rgba(0,30,120,.45);background:#fff}
 .hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,26px);display:grid;gap:20px}
 .panel h2{font-size:15px;margin:0 0 8px;font-weight:700}
@@ -70,7 +69,6 @@ details>div{display:grid;gap:14px;margin-top:12px}
 <main class="wrap">
   <section class="stage">
     <canvas id="cv" width="1080" height="1080" aria-label="Vista previa de la publicación"></canvas>
-    <p class="hint">Arrastra la foto para reencuadrarla. Rueda del mouse o el control de zoom para acercar.</p>
   </section>
 
   <section class="panel">
@@ -95,16 +93,6 @@ details>div{display:grid;gap:14px;margin-top:12px}
     </div>
 
     <div>
-      <h2>Foto</h2>
-      <label for="zoom">Zoom</label>
-      <input type="range" id="zoom" min="1" max="2.5" step="0.01" value="1">
-      <div class="btns">
-        <button type="button" class="btn" id="reset">Restablecer encuadre</button>
-        <span class="btn file"><span id="repLbl">Reemplazar foto de campo</span><input type="file" id="rep" accept="image/*" aria-label="Reemplazar foto"></span>
-      </div>
-    </div>
-
-    <div>
       <h2>Título</h2>
       <label class="inl"><input type="checkbox" id="auto" checked> Tamaño automático</label>
       <input type="range" id="size" min="40" max="100" step="1" value="88" disabled aria-label="Tamaño del título">
@@ -112,27 +100,15 @@ details>div{display:grid;gap:14px;margin-top:12px}
     </div>
 
     <details>
-      <summary>Más opciones</summary>
+      <summary>Tipografía</summary>
       <div>
-        <div><label for="sub">Línea superior</label><input type="text" id="sub" value="ESTAMOS BUSCANDO TALENTO"></div>
-        <div><label for="cta">Texto del botón</label><input type="text" id="cta" value="Conoce la vacante y postula"></div>
         <div>
-          <label>Logo de la empresa (derecha)</label>
-          <div class="btns">
-            <span class="btn file">Subir otro logo<input type="file" id="logoUp" accept="image/svg+xml,image/png,image/webp,image/jpeg" aria-label="Subir logo"></span>
-            <button type="button" class="btn" id="logoReset">Usar GT Antares Aduanas</button>
-          </div>
-          <p class="note">SVG o PNG con fondo transparente.</p>
-        </div>
-        <div>
-          <label>Tipografía PP Formula Extended</label>
           <p class="note" id="fontState">Revisando…</p>
           <div class="btns">
             <span class="btn file">Cargar Regular<input type="file" id="fR" accept=".otf,.ttf,.woff,.woff2" aria-label="Fuente regular"></span>
             <span class="btn file">Cargar Bold<input type="file" id="fB" accept=".otf,.ttf,.woff,.woff2" aria-label="Fuente bold"></span>
           </div>
         </div>
-        <div><button type="button" class="btn" id="clear">Volver a la plantilla base</button></div>
       </div>
     </details>
 
@@ -164,12 +140,12 @@ details>div{display:grid;gap:14px;margin-top:12px}
 {
 const LOGO_STYLE="\u003cstyle>.a{fill:#003ad7}.b{fill:#007bff}.l{fill:none;stroke:#003ad7;stroke-linecap:round;stroke-miterlimit:10}\u003c/style>";
 const LEFT="\u003cg> \u003cg> \u003cpath class=\"a\" d=\"M130.04,55.5c0-3.98,2.47-7.3,7.33-7.3,4.13,0,6.74,2.55,7.01,5.57l.02.18h-1.87l-.02-.18c-.21-2.35-2.15-3.92-5.09-3.92-3.9,0-5.54,2.54-5.54,5.65s1.7,5.69,5.3,5.69c2.98,0,5.07-1.58,5.31-4.34h-6.54v-1.5h8.45v7.32h-1.28l-.2-2.94c-.97,1.8-2.88,3.11-5.76,3.11C132.51,62.84,130.04,59.54,130.04,55.5Z\"/> \u003cpath class=\"a\" d=\"M159.38,61.4v-1.93c0-2.04-1.49-2.52-3.21-2.52h-5.87v5.72h-1.79v-14.3h7.71c3.26,0,4.98,1.41,4.98,4.24,0,1.99-.92,3.17-2.45,3.52,1.53.36,2.41,1.54,2.41,3.24v2.03c0,.42,0,1.04.21,1.27h-1.79C159.38,62.44,159.38,61.84,159.38,61.4ZM156.19,55.35c1.64,0,3.15-.2,3.15-2.74,0-2.06-1.24-2.64-3.37-2.64h-5.67v5.38H156.19Z\"/> \u003cpath class=\"a\" d=\"M164.81,56.9v-8.53h1.78v8.53c0,3.49,1.61,4.33,4.64,4.33s4.59-.84,4.59-4.33v-8.53h1.79v8.53c0,4.33-1.85,5.94-6.38,5.94S164.81,61.12,164.81,56.9Z\"/> \u003cpath class=\"a\" d=\"M181.6,48.37h7.78c3.3,0,5.14,1.67,5.14,4.78s-1.79,4.82-5.14,4.82h-6v4.7h-1.78V48.37ZM189.23,56.37c2.38,0,3.44-1.02,3.44-3.22s-1.06-3.18-3.44-3.18h-5.85v6.4H189.23Z\"/> \u003cpath class=\"a\" d=\"M196.68,55.5c0-3.95,2.57-7.3,7.34-7.3s7.34,3.35,7.34,7.3-2.55,7.34-7.34,7.34S196.68,59.49,196.68,55.5ZM204.02,61.19c3.73,0,5.5-2.52,5.5-5.69s-1.77-5.65-5.5-5.65-5.5,2.55-5.5,5.65S200.31,61.19,204.02,61.19Z\"/> \u003c/g> \u003cg> \u003cpath class=\"a\" d=\"M138.53,72.56h-8.03v-3.75h20.33v3.75h-8.03v16.68h-4.27V72.56Z\"/> \u003cpath class=\"a\" d=\"M154.55,68.81h11.9c5.77,0,8.29,2.62,8.29,6.68s-3.44,6.01-7.81,6.01h-.22l8.51,7.74h-5.67l-10.75-10.36h7.33c2.72,0,4.26-.99,4.26-3.1,0-1.9-1.08-3.22-4.33-3.22h-7.26v16.68h-4.25V68.81Z\"/> \u003cpath class=\"a\" d=\"M186.49,68.81h4.62l9.71,20.43h-4.76l-2-4.45h-10.5l-2,4.45h-4.78L186.49,68.81ZM192.43,81.14l-3.63-8.08-3.61,8.08H192.43Z\"/> \u003cpath class=\"a\" d=\"M203.59,68.81h4.5l12.5,14.08v-14.08h4.16v20.43h-3.89l-13.11-14.71v14.71h-4.16V68.81Z\"/> \u003cpath class=\"a\" d=\"M287.06,68.81h18.27v3.75h-14.11v4.52h12.67v3.75h-12.67v4.66h14.11v3.75h-18.27V68.81Z\"/> \u003cpath class=\"a\" d=\"M310.16,68.81h11.9c5.77,0,8.3,2.62,8.3,6.68s-3.44,6.01-7.82,6.01h-.21l8.51,7.74h-5.68l-10.74-10.36h7.33c2.72,0,4.26-.99,4.26-3.1,0-1.9-1.09-3.22-4.33-3.22h-7.26v16.68h-4.26V68.81Z\"/> \u003cpath class=\"a\" d=\"M335.2,68.81h4.28v20.43h-4.28V68.81Z\"/> \u003cpath class=\"a\" d=\"M345.02,68.81h9.14c7.07,0,11.42,3.91,11.42,10.21s-4.35,10.22-11.42,10.22h-9.14V68.81ZM361.32,79.02c0-4.16-2.67-6.56-7.16-6.56h-4.98v13.13h4.98C358.65,85.59,361.32,83.18,361.32,79.02Z\"/> \u003cpath class=\"a\" d=\"M369.72,68.81h4.28v20.43h-4.28V68.81Z\"/> \u003cpath class=\"a\" d=\"M387.31,68.81h4.61l9.72,20.43h-4.77l-1.99-4.45h-10.51l-1.99,4.45h-4.79L387.31,68.81ZM393.24,81.14l-3.63-8.08-3.6,8.08H393.24Z\"/> \u003cpath class=\"a\" d=\"M404.18,68.81h4.49l12.5,14.08v-14.08h4.16v20.43h-3.89l-13.1-14.71v14.71h-4.16V68.81Z\"/> \u003cpath class=\"a\" d=\"M244.01,77.41l-6.71-.74c-2.45-.27-3.42-.84-3.42-2.05s1.42-2.42,5.53-2.42,6.18,1.18,6.67,3.14h4.19c-.4-4.36-4.04-6.87-10.95-6.87-5.97,0-9.64,2.43-9.64,6.27,0,2.94,1.58,5.44,6.7,5.89l6.71.68c2.45.24,3.42.84,3.42,2.11,0,1.49-1.23,2.43-5.65,2.43-4.67,0-7.02-1.28-7.52-3.39h-4.22c.48,4.49,4.52,7.12,11.66,7.12,6.45,0,9.93-2.43,9.93-6.28C250.71,80.37,249.2,77.97,244.01,77.41Z\"/> \u003cpolygon class=\"a\" points=\"274.17 68.81 268.19 83.74 262.2 68.81 255.08 68.81 255.08 89.24 259.17 89.24 259.17 73.3 266.1 89.24 268.19 89.24 270.28 89.24 277.2 73.3 277.2 89.24 281.29 89.24 281.29 68.81 274.17 68.81\"/> \u003c/g> \u003cg> \u003cpolygon class=\"b\" points=\"104.73 89.27 90.42 82.58 91.98 76.51 104.73 89.27\"/> \u003cpolygon class=\"a\" points=\"104.73 89.27 91.98 76.51 98.02 74.96 104.73 89.27\"/> \u003cpolygon class=\"a\" points=\"76.61 61.15 70.53 62.71 63.86 48.39 76.61 61.15\"/> \u003cpolygon class=\"b\" points=\"104.73 48.39 98.02 62.7 91.98 61.15 104.73 48.39\"/> \u003cpolygon class=\"a\" points=\"104.73 48.39 91.98 61.15 90.42 55.08 104.73 48.39\"/> \u003cpolygon class=\"b\" points=\"70.53 74.95 76.61 76.51 63.86 89.27 70.53 74.95\"/> \u003cpolygon class=\"a\" points=\"78.17 82.56 63.86 89.27 76.61 76.51 78.17 82.56\"/> \u003cg> \u003cpolygon class=\"b\" points=\"91.98 76.51 84.3 68.83 121.91 68.84 91.98 76.51\"/> \u003cpolygon class=\"a\" points=\"121.92 68.84 84.3 68.83 91.98 61.15 121.92 68.84\"/> \u003cpolygon class=\"b\" points=\"84.3 106.45 76.61 76.51 84.3 68.83 84.3 106.45\"/> \u003cpolygon class=\"b\" points=\"84.3 68.83 46.67 68.83 76.61 61.15 84.3 68.83\"/> \u003cpolygon class=\"a\" points=\"84.3 106.45 84.3 68.83 91.98 76.51 84.3 106.45\"/> \u003cpolygon class=\"b\" points=\"84.3 68.83 84.3 31.2 91.98 61.15 84.3 68.83\"/> \u003cpolygon class=\"a\" points=\"76.61 76.51 46.67 68.83 84.3 68.83 76.61 76.51\"/> \u003cpolygon class=\"a\" points=\"84.3 68.83 76.61 61.15 84.3 31.2 84.3 68.83\"/> \u003c/g> \u003cpolygon class=\"b\" points=\"78.17 55.1 76.61 61.15 63.86 48.39 78.17 55.1\"/> \u003c/g> \u003c/g>", RIGHT="\u003cg> \u003cg> \u003cpath class=\"a\" d=\"M862.13,317.71h5.16l10.87,22.87h-5.33l-2.23-4.98h-11.75l-2.24,4.98h-5.35L862.13,317.71ZM868.77,331.51l-4.06-9.03-4.04,9.03H868.77Z\"/> \u003cpath class=\"a\" d=\"M880.53,317.71h5.03l13.99,15.77v-15.77h4.65v22.87h-4.36l-14.66-16.46v16.46h-4.65V317.71Z\"/> \u003cpath class=\"a\" d=\"M916.61,321.91h-9.58v-4.2h23.94v4.2h-9.58v18.67h-4.78V321.91Z\"/> \u003cpath class=\"a\" d=\"M936.92,317.71h5.16l10.87,22.87h-5.33l-2.23-4.98h-11.76l-2.23,4.98h-5.35L936.92,317.71ZM943.56,331.51l-4.06-9.03-4.04,9.03H943.56Z\"/> \u003cpath class=\"a\" d=\"M955.32,317.71h13.31c6.46,0,9.29,2.94,9.29,7.48s-3.85,6.73-8.75,6.73h-.24l9.52,8.66h-6.34l-12.03-11.59h8.21c3.03,0,4.76-1.11,4.76-3.47,0-2.13-1.21-3.61-4.85-3.61h-8.12v18.67h-4.76V317.71Z\"/> \u003cpath class=\"a\" d=\"M980.47,317.71h20.45v4.2h-15.8v5.06h14.18v4.19h-14.18v5.22h15.8v4.2h-20.45V317.71Z\"/> \u003cpath class=\"a\" d=\"M1002.26,331.97h4.65c0,2.96,2.59,4.82,8.53,4.82,4.95,0,6.32-1.05,6.32-2.72,0-1.43-1.07-2.1-3.82-2.37l-7.5-.75c-5.73-.51-7.51-3.31-7.51-6.59,0-4.31,4.12-7.02,10.79-7.02,8.26,0,12.35,3.2,12.29,8.71h-4.6c0-2.79-2.44-4.54-7.58-4.54-4.6,0-6.19,1.34-6.19,2.71s1.08,1.99,3.82,2.29l7.51.83c5.81.62,7.5,3.31,7.5,6.6,0,4.3-3.9,7.02-11.11,7.02C1006.83,340.96,1002.26,337.62,1002.26,331.97Z\"/> \u003cpath class=\"a\" d=\"M862.14,349.69h5.16l10.88,22.88h-5.33l-2.23-4.98h-11.77l-2.23,4.98h-5.36L862.14,349.69ZM868.79,363.5l-4.07-9.04-4.04,9.04H868.79Z\"/> \u003cpath class=\"a\" d=\"M880.15,349.69h10.23c7.91,0,12.78,4.39,12.78,11.44s-4.87,11.44-12.78,11.44h-10.23V349.69ZM898.4,361.13c0-4.65-2.99-7.35-8.02-7.35h-5.58v14.7h5.58C895.41,368.48,898.4,365.79,898.4,361.13Z\"/> \u003cpath class=\"a\" d=\"M905.59,363.15v-13.46h4.76v12.57c0,4.72,2.67,6.49,6.68,6.49s6.67-1.77,6.67-6.49v-12.57h4.77v13.46c0,6.33-4.17,9.8-11.44,9.8S905.59,369.48,905.59,363.15Z\"/> \u003cpath class=\"a\" d=\"M939,349.69h5.17l10.87,22.88h-5.33l-2.23-4.98h-11.77l-2.23,4.98h-5.36L939,349.69ZM945.65,363.5l-4.07-9.04-4.04,9.04H945.65Z\"/> \u003cpath class=\"a\" d=\"M957.01,349.69h5.03l14,15.78v-15.78h4.66v22.88h-4.36l-14.68-16.47v16.47h-4.65V349.69Z\"/> \u003cpath class=\"a\" d=\"M993.51,349.69h5.17l10.88,22.88h-5.33l-2.24-4.98h-11.76l-2.24,4.98h-5.36L993.51,349.69ZM1000.16,363.5l-4.06-9.04-4.04,9.04H1000.16Z\"/> \u003cpath class=\"a\" d=\"M1009.1,363.96h4.66c0,2.96,2.58,4.82,8.53,4.82,4.95,0,6.33-1.05,6.33-2.72,0-1.43-1.08-2.1-3.83-2.37l-7.51-.75c-5.73-.51-7.51-3.31-7.51-6.6,0-4.31,4.12-7.03,10.8-7.03,8.26,0,12.35,3.21,12.3,8.73h-4.6c0-2.8-2.45-4.55-7.6-4.55-4.6,0-6.19,1.34-6.19,2.72s1.08,1.99,3.83,2.28l7.51.84c5.81.62,7.51,3.31,7.51,6.6,0,4.3-3.91,7.02-11.12,7.02C1013.68,372.95,1009.1,369.61,1009.1,363.96Z\"/> \u003cpath class=\"a\" d=\"M851.08,299.32c0-5.06,3.14-9.29,9.31-9.29,5.27,0,8.58,3.25,8.93,7.09l.02.23h-2.38l-.02-.23c-.26-3-2.73-4.99-6.48-4.99-4.96,0-7.04,3.23-7.04,7.19s2.16,7.24,6.74,7.24c3.79,0,6.45-2.01,6.76-5.52h-8.32v-1.91h10.74v9.32h-1.62l-.26-3.75c-1.24,2.3-3.66,3.96-7.33,3.96C854.22,308.66,851.08,304.46,851.08,299.32Z\"/> \u003cpath class=\"a\" d=\"M877.95,292.28h-7.11v-2.03h16.51v2.03h-7.13v16.17h-2.27V292.28Z\"/> \u003c/g> \u003c/g>", LINE="\u003cline class=\"l\" x1=\"822\" y1=\"277.55\" x2=\"822\" y2=\"385.44\"/>";
-const W=1080, PH={y:422.61,h:542.79};
+const W=1080, PH={y:422.61,h:542.79}, LH=0.96;
 const DEF={cargo:'Analista de Aduanas',ciudad:'Lima',modal:'Presencial',sub:'ESTAMOS BUSCANDO TALENTO',cta:'Conoce la vacante y postula',tipo:'campo',auto:true,size:88,
   crop:{campo:{zoom:1.08,fx:.53,fy:0},oficina:{zoom:1,fx:.5,fy:.25}}};
 const KEY='gt-vacantes-v1';
 let S=JSON.parse(JSON.stringify(DEF));
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s,{crop:Object.assign({},DEF.crop,s.crop||{})})}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)for(const k of ['cargo','ciudad','modal','tipo','auto','size'])if(k in s)S[k]=s[k]}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const $=id=>document.getElementById(id);
@@ -181,17 +157,17 @@ const svgImg=(body)=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i
 const fileImg=(src)=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
 
 const IMG={campo:null,oficina:null}, ORIG={campo:'img/campo.jpg',oficina:'img/oficina.jpg'};
-let L1=null,L2=null,CUSTOMLOGO=null;
+let L1=null,L2=null;
 
 function cap(fam,wt){ctx.font=`${wt} 100px ${fam}`;const m=ctx.measureText('H');return (m.actualBoundingBoxAscent||70)/100}
 function wrap(c,text,maxW){const out=[];for(const para of text.split('\n')){const ws=para.trim().split(/\s+/).filter(Boolean);let line='';
   for(const w of ws){const t=line?line+' '+w:w;if(c.measureText(t).width<=maxW||!line)line=t;else{out.push(line);line=w}}out.push(line)}return out}
 
 function layoutTitle(c){
-  const text=S.cargo.trim()||' ', maxW=750, capR=cap(FAM.b,700), top=275.97-capR*88.02, lh=1.0877, limit=398;
+  const text=S.cargo.trim()||' ', maxW=750, capR=cap(FAM.b,700), base=372.57, topMin=202;
   const fit=s=>{c.font=`700 ${s}px ${FAM.b}`;const ls=wrap(c,text,maxW);const mw=Math.max(...ls.map(l=>c.measureText(l).width));
-    const b1=top+capR*s;return {s,ls,b1,ok:ls.length<=3&&mw<=maxW&&b1+(ls.length-1)*s*lh<=limit&&(ls.length<=2||s<=66)}};
-  if(!S.auto){const r=fit(S.size);return r}
+    const b1=base-(ls.length-1)*s*LH;return {s,ls,b1,ok:ls.length<=3&&mw<=maxW&&b1-capR*s>=topMin&&(ls.length<=2||s<=66)}};
+  if(!S.auto)return fit(S.size);
   for(let s=88.02;s>=34;s-=1){const r=fit(s);if(r.ok)return r}
   return fit(34);
 }
@@ -206,12 +182,11 @@ function draw(c,k){
     c.save();c.beginPath();c.rect(0,PH.y,W,PH.h);c.clip();c.drawImage(im,-(dw-W)*p.fx,PH.y-(dh-PH.h)*p.fy,dw,dh);c.restore()}
   else{c.fillStyle='#c9d3ea';c.fillRect(0,PH.y,W,PH.h)}
   if(L1)c.drawImage(L1,0,0,W,W);
-  if(CUSTOMLOGO){const b={x:851,y:282,w:182,h:100},r=Math.min(b.w/CUSTOMLOGO.width,b.h/CUSTOMLOGO.height),w=CUSTOMLOGO.width*r,h=CUSTOMLOGO.height*r;c.drawImage(CUSTOMLOGO,b.x,b.y+(b.h-h)/2,w,h)}
-  else if(L2)c.drawImage(L2,0,0,W,W);
+  if(L2)c.drawImage(L2,0,0,W,W);
   c.textBaseline='alphabetic';c.fillStyle='#003ad7';
   c.font=`400 26.31px ${FAM.r}`;fitText(c,S.sub,46.67,168.43,740,26.31,400,FAM.r);
   const t=layoutTitle(c);c.font=`700 ${t.s}px ${FAM.b}`;c.fillStyle='#003ad7';
-  t.ls.forEach((l,i)=>c.fillText(l,46.67,t.b1+i*t.s*1.0877));
+  t.ls.forEach((l,i)=>c.fillText(l,46.67,t.b1+i*t.s*LH));
   // botón
   c.font=`400 20px ${FAM.r}`;const tw=c.measureText(S.cta).width,bw=Math.min(tw+24.96,560),bx=1033.32-bw;
   c.fillStyle='#003ad7';c.beginPath();c.roundRect?c.roundRect(bx,995.68,bw,35.31,4.92):c.rect(bx,995.68,bw,35.31);c.fill();
@@ -226,32 +201,15 @@ function fitText(c,txt,x,y,maxW,size,wt,fam){let s=size;c.font=`${wt} ${s}px ${f
 function render(){const t=draw(ctx,1);$('sizeNote').textContent=`${Math.round(t.s)} px · ${t.ls.length} ${t.ls.length===1?'línea':'líneas'}`;if(S.auto)$('size').value=Math.round(t.s)}
 
 /* ---- UI ---- */
-const binds=['cargo','ciudad','modal','sub','cta'];
+const binds=['cargo','ciudad','modal'];
 function sync(){binds.forEach(k=>$(k).value=S[k]);$('auto').checked=S.auto;$('size').disabled=S.auto;$('size').value=S.size;
   $('tCampo').setAttribute('aria-pressed',S.tipo==='campo');$('tOficina').setAttribute('aria-pressed',S.tipo==='oficina');
-  $('repLbl').textContent='Reemplazar foto de '+S.tipo;$('zoom').value=S.crop[S.tipo].zoom}
+}
 binds.forEach(k=>$(k).addEventListener('input',e=>{S[k]=e.target.value;save();render()}));
 const setTipo=t=>{S.tipo=t;save();sync();render()};
 $('tCampo').onclick=()=>setTipo('campo');$('tOficina').onclick=()=>setTipo('oficina');
 $('auto').onchange=e=>{S.auto=e.target.checked;if(!S.auto)S.size=+$('size').value;$('size').disabled=S.auto;save();render()};
 $('size').oninput=e=>{S.size=+e.target.value;save();render()};
-$('zoom').oninput=e=>{S.crop[S.tipo].zoom=+e.target.value;save();render()};
-$('reset').onclick=()=>{S.crop[S.tipo]=Object.assign({},IMG[S.tipo]&&IMG[S.tipo]._custom?{zoom:1,fx:.5,fy:.5}:DEF.crop[S.tipo]);save();sync();render()};
-$('rep').onchange=async e=>{const f=e.target.files[0];if(!f)return;const i=await fileImg(URL.createObjectURL(f));if(i){i._custom=true;IMG[S.tipo]=i;S.crop[S.tipo]={zoom:1,fx:.5,fy:.5};save();sync();render()}e.target.value=''};
-$('logoUp').onchange=async e=>{const f=e.target.files[0];if(!f)return;CUSTOMLOGO=await fileImg(URL.createObjectURL(f));render();e.target.value=''};
-$('logoReset').onclick=()=>{CUSTOMLOGO=null;render()};
-$('clear').onclick=async()=>{S=JSON.parse(JSON.stringify(DEF));CUSTOMLOGO=null;IMG.campo=await fileImg(ORIG.campo);IMG.oficina=await fileImg(ORIG.oficina);save();sync();render()};
-
-// arrastre y zoom sobre la foto
-let drag=null;
-const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*W}};
-cv.addEventListener('pointerdown',e=>{const p=pt(e);if(p.y<PH.y||p.y>PH.y+PH.h||!IMG[S.tipo])return;drag={p,c:Object.assign({},S.crop[S.tipo])};cv.setPointerCapture(e.pointerId);cv.classList.add('drag')});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),im=IMG[S.tipo],c=S.crop[S.tipo],base=Math.max(W/im.width,PH.h/im.height)*c.zoom,ex=im.width*base-W,ey=im.height*base-PH.h;
-  if(ex>0)c.fx=Math.min(1,Math.max(0,drag.c.fx-(p.x-drag.p.x)/ex));if(ey>0)c.fy=Math.min(1,Math.max(0,drag.c.fy-(p.y-drag.p.y)/ey));render()});
-const end=()=>{if(drag){drag=null;cv.classList.remove('drag');save()}};
-cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-cv.addEventListener('wheel',e=>{const p=pt(e);if(p.y<PH.y||p.y>PH.y+PH.h)return;e.preventDefault();const c=S.crop[S.tipo];c.zoom=Math.min(2.5,Math.max(1,c.zoom-e.deltaY*.0015));$('zoom').value=c.zoom;save();render()},{passive:false});
-
 /* ---- tipografía ---- */
 function fontNote(){$('fontState').innerHTML='';const a=document.createElement('span');const good=FAM.r!=='Archivo'&&FAM.b!=='Archivo';a.className=good?'ok':'warn';
   a.textContent=`Regular: ${FAM.rs} · Bold: ${FAM.bs}.`+(good?'':' Si tienes los archivos .otf de PP Formula Extended, cárgalos aquí para que la pieza salga con la tipografía oficial.');$('fontState').appendChild(a)}
