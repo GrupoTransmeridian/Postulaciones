@@ -53,6 +53,7 @@ details{border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font-weight:700;font-family:Archivo,system-ui;font-size:15px;min-height:32px}
 details>div{display:grid;gap:14px;margin-top:12px}
 .note{font-size:13px;color:var(--mut);margin:4px 0 0}
+.lim{color:light-dark(#b3261e,#ff9a8f);min-height:0;margin:6px 0 0}.lim:empty{display:none}
 .ok{color:light-dark(#0a7a3a,#6fe0a0)}.warn{color:light-dark(#a35b00,#ffcd8a)}
 .file{position:relative;overflow:hidden}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -82,21 +83,24 @@ details>div{display:grid;gap:14px;margin-top:12px}
 
     <div>
       <label for="cargo">Cargo que se busca</label>
-      <textarea id="cargo" rows="2">Analista de Aduanas</textarea>
+      <textarea id="cargo" rows="2" maxlength="90">Analista de Aduanas</textarea>
       <p class="note">El tamaño se ajusta solo, hasta tres líneas. Usa Enter si quieres decidir tú dónde corta.</p>
+      <p class="note lim" id="limCargo" aria-live="polite"></p>
     </div>
 
     <div class="row">
-      <div><label for="ciudad">Ciudad</label><input type="text" id="ciudad" value="Lima"></div>
-      <div><label for="modal">Modalidad</label><input type="text" id="modal" list="mods" value="Presencial">
+      <div><label for="ciudad">Ciudad</label><input type="text" id="ciudad" value="Lima" maxlength="45"></div>
+      <div><label for="modal">Modalidad</label><input type="text" id="modal" list="mods" value="Presencial" maxlength="30">
         <datalist id="mods"><option value="Presencial"><option value="Híbrido"><option value="Remoto"></datalist></div>
     </div>
+    <p class="note lim" id="limLoc" aria-live="polite" style="margin-top:-12px"></p>
 
     <div>
       <h2>Título</h2>
       <label class="inl"><input type="checkbox" id="auto" checked> Tamaño automático</label>
-      <input type="range" id="size" min="40" max="100" step="1" value="88" disabled aria-label="Tamaño del título">
+      <input type="range" id="size" min="52" max="88" step="1" value="88" disabled aria-label="Tamaño del título">
       <p class="note" id="sizeNote">88 px</p>
+      <label class="inl" style="margin-top:10px"><input type="checkbox" id="guides"> Ver márgenes en la vista previa</label>
     </div>
 
     <details>
@@ -141,6 +145,8 @@ details>div{display:grid;gap:14px;margin-top:12px}
 const LOGO_STYLE="\u003cstyle>.a{fill:#003ad7}.b{fill:#007bff}.l{fill:none;stroke:#003ad7;stroke-linecap:round;stroke-miterlimit:10}\u003c/style>";
 const LEFT="\u003cg> \u003cg> \u003cpath class=\"a\" d=\"M130.04,55.5c0-3.98,2.47-7.3,7.33-7.3,4.13,0,6.74,2.55,7.01,5.57l.02.18h-1.87l-.02-.18c-.21-2.35-2.15-3.92-5.09-3.92-3.9,0-5.54,2.54-5.54,5.65s1.7,5.69,5.3,5.69c2.98,0,5.07-1.58,5.31-4.34h-6.54v-1.5h8.45v7.32h-1.28l-.2-2.94c-.97,1.8-2.88,3.11-5.76,3.11C132.51,62.84,130.04,59.54,130.04,55.5Z\"/> \u003cpath class=\"a\" d=\"M159.38,61.4v-1.93c0-2.04-1.49-2.52-3.21-2.52h-5.87v5.72h-1.79v-14.3h7.71c3.26,0,4.98,1.41,4.98,4.24,0,1.99-.92,3.17-2.45,3.52,1.53.36,2.41,1.54,2.41,3.24v2.03c0,.42,0,1.04.21,1.27h-1.79C159.38,62.44,159.38,61.84,159.38,61.4ZM156.19,55.35c1.64,0,3.15-.2,3.15-2.74,0-2.06-1.24-2.64-3.37-2.64h-5.67v5.38H156.19Z\"/> \u003cpath class=\"a\" d=\"M164.81,56.9v-8.53h1.78v8.53c0,3.49,1.61,4.33,4.64,4.33s4.59-.84,4.59-4.33v-8.53h1.79v8.53c0,4.33-1.85,5.94-6.38,5.94S164.81,61.12,164.81,56.9Z\"/> \u003cpath class=\"a\" d=\"M181.6,48.37h7.78c3.3,0,5.14,1.67,5.14,4.78s-1.79,4.82-5.14,4.82h-6v4.7h-1.78V48.37ZM189.23,56.37c2.38,0,3.44-1.02,3.44-3.22s-1.06-3.18-3.44-3.18h-5.85v6.4H189.23Z\"/> \u003cpath class=\"a\" d=\"M196.68,55.5c0-3.95,2.57-7.3,7.34-7.3s7.34,3.35,7.34,7.3-2.55,7.34-7.34,7.34S196.68,59.49,196.68,55.5ZM204.02,61.19c3.73,0,5.5-2.52,5.5-5.69s-1.77-5.65-5.5-5.65-5.5,2.55-5.5,5.65S200.31,61.19,204.02,61.19Z\"/> \u003c/g> \u003cg> \u003cpath class=\"a\" d=\"M138.53,72.56h-8.03v-3.75h20.33v3.75h-8.03v16.68h-4.27V72.56Z\"/> \u003cpath class=\"a\" d=\"M154.55,68.81h11.9c5.77,0,8.29,2.62,8.29,6.68s-3.44,6.01-7.81,6.01h-.22l8.51,7.74h-5.67l-10.75-10.36h7.33c2.72,0,4.26-.99,4.26-3.1,0-1.9-1.08-3.22-4.33-3.22h-7.26v16.68h-4.25V68.81Z\"/> \u003cpath class=\"a\" d=\"M186.49,68.81h4.62l9.71,20.43h-4.76l-2-4.45h-10.5l-2,4.45h-4.78L186.49,68.81ZM192.43,81.14l-3.63-8.08-3.61,8.08H192.43Z\"/> \u003cpath class=\"a\" d=\"M203.59,68.81h4.5l12.5,14.08v-14.08h4.16v20.43h-3.89l-13.11-14.71v14.71h-4.16V68.81Z\"/> \u003cpath class=\"a\" d=\"M287.06,68.81h18.27v3.75h-14.11v4.52h12.67v3.75h-12.67v4.66h14.11v3.75h-18.27V68.81Z\"/> \u003cpath class=\"a\" d=\"M310.16,68.81h11.9c5.77,0,8.3,2.62,8.3,6.68s-3.44,6.01-7.82,6.01h-.21l8.51,7.74h-5.68l-10.74-10.36h7.33c2.72,0,4.26-.99,4.26-3.1,0-1.9-1.09-3.22-4.33-3.22h-7.26v16.68h-4.26V68.81Z\"/> \u003cpath class=\"a\" d=\"M335.2,68.81h4.28v20.43h-4.28V68.81Z\"/> \u003cpath class=\"a\" d=\"M345.02,68.81h9.14c7.07,0,11.42,3.91,11.42,10.21s-4.35,10.22-11.42,10.22h-9.14V68.81ZM361.32,79.02c0-4.16-2.67-6.56-7.16-6.56h-4.98v13.13h4.98C358.65,85.59,361.32,83.18,361.32,79.02Z\"/> \u003cpath class=\"a\" d=\"M369.72,68.81h4.28v20.43h-4.28V68.81Z\"/> \u003cpath class=\"a\" d=\"M387.31,68.81h4.61l9.72,20.43h-4.77l-1.99-4.45h-10.51l-1.99,4.45h-4.79L387.31,68.81ZM393.24,81.14l-3.63-8.08-3.6,8.08H393.24Z\"/> \u003cpath class=\"a\" d=\"M404.18,68.81h4.49l12.5,14.08v-14.08h4.16v20.43h-3.89l-13.1-14.71v14.71h-4.16V68.81Z\"/> \u003cpath class=\"a\" d=\"M244.01,77.41l-6.71-.74c-2.45-.27-3.42-.84-3.42-2.05s1.42-2.42,5.53-2.42,6.18,1.18,6.67,3.14h4.19c-.4-4.36-4.04-6.87-10.95-6.87-5.97,0-9.64,2.43-9.64,6.27,0,2.94,1.58,5.44,6.7,5.89l6.71.68c2.45.24,3.42.84,3.42,2.11,0,1.49-1.23,2.43-5.65,2.43-4.67,0-7.02-1.28-7.52-3.39h-4.22c.48,4.49,4.52,7.12,11.66,7.12,6.45,0,9.93-2.43,9.93-6.28C250.71,80.37,249.2,77.97,244.01,77.41Z\"/> \u003cpolygon class=\"a\" points=\"274.17 68.81 268.19 83.74 262.2 68.81 255.08 68.81 255.08 89.24 259.17 89.24 259.17 73.3 266.1 89.24 268.19 89.24 270.28 89.24 277.2 73.3 277.2 89.24 281.29 89.24 281.29 68.81 274.17 68.81\"/> \u003c/g> \u003cg> \u003cpolygon class=\"b\" points=\"104.73 89.27 90.42 82.58 91.98 76.51 104.73 89.27\"/> \u003cpolygon class=\"a\" points=\"104.73 89.27 91.98 76.51 98.02 74.96 104.73 89.27\"/> \u003cpolygon class=\"a\" points=\"76.61 61.15 70.53 62.71 63.86 48.39 76.61 61.15\"/> \u003cpolygon class=\"b\" points=\"104.73 48.39 98.02 62.7 91.98 61.15 104.73 48.39\"/> \u003cpolygon class=\"a\" points=\"104.73 48.39 91.98 61.15 90.42 55.08 104.73 48.39\"/> \u003cpolygon class=\"b\" points=\"70.53 74.95 76.61 76.51 63.86 89.27 70.53 74.95\"/> \u003cpolygon class=\"a\" points=\"78.17 82.56 63.86 89.27 76.61 76.51 78.17 82.56\"/> \u003cg> \u003cpolygon class=\"b\" points=\"91.98 76.51 84.3 68.83 121.91 68.84 91.98 76.51\"/> \u003cpolygon class=\"a\" points=\"121.92 68.84 84.3 68.83 91.98 61.15 121.92 68.84\"/> \u003cpolygon class=\"b\" points=\"84.3 106.45 76.61 76.51 84.3 68.83 84.3 106.45\"/> \u003cpolygon class=\"b\" points=\"84.3 68.83 46.67 68.83 76.61 61.15 84.3 68.83\"/> \u003cpolygon class=\"a\" points=\"84.3 106.45 84.3 68.83 91.98 76.51 84.3 106.45\"/> \u003cpolygon class=\"b\" points=\"84.3 68.83 84.3 31.2 91.98 61.15 84.3 68.83\"/> \u003cpolygon class=\"a\" points=\"76.61 76.51 46.67 68.83 84.3 68.83 76.61 76.51\"/> \u003cpolygon class=\"a\" points=\"84.3 68.83 76.61 61.15 84.3 31.2 84.3 68.83\"/> \u003c/g> \u003cpolygon class=\"b\" points=\"78.17 55.1 76.61 61.15 63.86 48.39 78.17 55.1\"/> \u003c/g> \u003c/g>", RIGHT="\u003cg> \u003cg> \u003cpath class=\"a\" d=\"M862.13,317.71h5.16l10.87,22.87h-5.33l-2.23-4.98h-11.75l-2.24,4.98h-5.35L862.13,317.71ZM868.77,331.51l-4.06-9.03-4.04,9.03H868.77Z\"/> \u003cpath class=\"a\" d=\"M880.53,317.71h5.03l13.99,15.77v-15.77h4.65v22.87h-4.36l-14.66-16.46v16.46h-4.65V317.71Z\"/> \u003cpath class=\"a\" d=\"M916.61,321.91h-9.58v-4.2h23.94v4.2h-9.58v18.67h-4.78V321.91Z\"/> \u003cpath class=\"a\" d=\"M936.92,317.71h5.16l10.87,22.87h-5.33l-2.23-4.98h-11.76l-2.23,4.98h-5.35L936.92,317.71ZM943.56,331.51l-4.06-9.03-4.04,9.03H943.56Z\"/> \u003cpath class=\"a\" d=\"M955.32,317.71h13.31c6.46,0,9.29,2.94,9.29,7.48s-3.85,6.73-8.75,6.73h-.24l9.52,8.66h-6.34l-12.03-11.59h8.21c3.03,0,4.76-1.11,4.76-3.47,0-2.13-1.21-3.61-4.85-3.61h-8.12v18.67h-4.76V317.71Z\"/> \u003cpath class=\"a\" d=\"M980.47,317.71h20.45v4.2h-15.8v5.06h14.18v4.19h-14.18v5.22h15.8v4.2h-20.45V317.71Z\"/> \u003cpath class=\"a\" d=\"M1002.26,331.97h4.65c0,2.96,2.59,4.82,8.53,4.82,4.95,0,6.32-1.05,6.32-2.72,0-1.43-1.07-2.1-3.82-2.37l-7.5-.75c-5.73-.51-7.51-3.31-7.51-6.59,0-4.31,4.12-7.02,10.79-7.02,8.26,0,12.35,3.2,12.29,8.71h-4.6c0-2.79-2.44-4.54-7.58-4.54-4.6,0-6.19,1.34-6.19,2.71s1.08,1.99,3.82,2.29l7.51.83c5.81.62,7.5,3.31,7.5,6.6,0,4.3-3.9,7.02-11.11,7.02C1006.83,340.96,1002.26,337.62,1002.26,331.97Z\"/> \u003cpath class=\"a\" d=\"M862.14,349.69h5.16l10.88,22.88h-5.33l-2.23-4.98h-11.77l-2.23,4.98h-5.36L862.14,349.69ZM868.79,363.5l-4.07-9.04-4.04,9.04H868.79Z\"/> \u003cpath class=\"a\" d=\"M880.15,349.69h10.23c7.91,0,12.78,4.39,12.78,11.44s-4.87,11.44-12.78,11.44h-10.23V349.69ZM898.4,361.13c0-4.65-2.99-7.35-8.02-7.35h-5.58v14.7h5.58C895.41,368.48,898.4,365.79,898.4,361.13Z\"/> \u003cpath class=\"a\" d=\"M905.59,363.15v-13.46h4.76v12.57c0,4.72,2.67,6.49,6.68,6.49s6.67-1.77,6.67-6.49v-12.57h4.77v13.46c0,6.33-4.17,9.8-11.44,9.8S905.59,369.48,905.59,363.15Z\"/> \u003cpath class=\"a\" d=\"M939,349.69h5.17l10.87,22.88h-5.33l-2.23-4.98h-11.77l-2.23,4.98h-5.36L939,349.69ZM945.65,363.5l-4.07-9.04-4.04,9.04H945.65Z\"/> \u003cpath class=\"a\" d=\"M957.01,349.69h5.03l14,15.78v-15.78h4.66v22.88h-4.36l-14.68-16.47v16.47h-4.65V349.69Z\"/> \u003cpath class=\"a\" d=\"M993.51,349.69h5.17l10.88,22.88h-5.33l-2.24-4.98h-11.76l-2.24,4.98h-5.36L993.51,349.69ZM1000.16,363.5l-4.06-9.04-4.04,9.04H1000.16Z\"/> \u003cpath class=\"a\" d=\"M1009.1,363.96h4.66c0,2.96,2.58,4.82,8.53,4.82,4.95,0,6.33-1.05,6.33-2.72,0-1.43-1.08-2.1-3.83-2.37l-7.51-.75c-5.73-.51-7.51-3.31-7.51-6.6,0-4.31,4.12-7.03,10.8-7.03,8.26,0,12.35,3.21,12.3,8.73h-4.6c0-2.8-2.45-4.55-7.6-4.55-4.6,0-6.19,1.34-6.19,2.72s1.08,1.99,3.83,2.28l7.51.84c5.81.62,7.51,3.31,7.51,6.6,0,4.3-3.91,7.02-11.12,7.02C1013.68,372.95,1009.1,369.61,1009.1,363.96Z\"/> \u003cpath class=\"a\" d=\"M851.08,299.32c0-5.06,3.14-9.29,9.31-9.29,5.27,0,8.58,3.25,8.93,7.09l.02.23h-2.38l-.02-.23c-.26-3-2.73-4.99-6.48-4.99-4.96,0-7.04,3.23-7.04,7.19s2.16,7.24,6.74,7.24c3.79,0,6.45-2.01,6.76-5.52h-8.32v-1.91h10.74v9.32h-1.62l-.26-3.75c-1.24,2.3-3.66,3.96-7.33,3.96C854.22,308.66,851.08,304.46,851.08,299.32Z\"/> \u003cpath class=\"a\" d=\"M877.95,292.28h-7.11v-2.03h16.51v2.03h-7.13v16.17h-2.27V292.28Z\"/> \u003c/g> \u003c/g>", LINE="\u003cline class=\"l\" x1=\"822\" y1=\"277.55\" x2=\"822\" y2=\"385.44\"/>";
 const W=1080, PH={y:422.61,h:542.79}, LH=0.96;
+// Zona segura: margen de 46.67 px a ambos lados; el cargo termina 46 px antes del divisor del logo (x 822).
+const M={l:46.67,r:1033.33,titleR:776,minT:52,maxT:88.02,maxLines:3};
 const DEF={cargo:'Analista de Aduanas',ciudad:'Lima',modal:'Presencial',sub:'ESTAMOS BUSCANDO TALENTO',cta:'Conoce la vacante y postula',tipo:'campo',auto:true,size:88,
   crop:{campo:{zoom:1.08,fx:.53,fy:0},oficina:{zoom:1,fx:.5,fy:.25}}};
 const KEY='gt-vacantes-v1';
@@ -163,14 +169,19 @@ function cap(fam,wt){ctx.font=`${wt} 100px ${fam}`;const m=ctx.measureText('H');
 function wrap(c,text,maxW){const out=[];for(const para of text.split('\n')){const ws=para.trim().split(/\s+/).filter(Boolean);let line='';
   for(const w of ws){const t=line?line+' '+w:w;if(c.measureText(t).width<=maxW||!line)line=t;else{out.push(line);line=w}}out.push(line)}return out}
 
-function layoutTitle(c){
-  const text=S.cargo.trim()||' ', maxW=750, capR=cap(FAM.b,700), base=372.57, topMin=202;
+function layoutTitle(c,st=S){
+  const text=st.cargo.trim()||' ', maxW=M.titleR-M.l, capR=cap(FAM.b,700), base=372.57, topMin=202;
   const fit=s=>{c.font=`700 ${s}px ${FAM.b}`;const ls=wrap(c,text,maxW);const mw=Math.max(...ls.map(l=>c.measureText(l).width));
-    const b1=base-(ls.length-1)*s*LH;return {s,ls,b1,ok:ls.length<=3&&mw<=maxW&&b1-capR*s>=topMin&&(ls.length<=2||s<=66)}};
-  if(!S.auto)return fit(S.size);
-  for(let s=88.02;s>=34;s-=1){const r=fit(s);if(r.ok)return r}
-  return fit(34);
+    const b1=base-(ls.length-1)*s*LH;return {s,ls,b1,ok:ls.length<=M.maxLines&&mw<=maxW&&b1-capR*s>=topMin}};
+  let a=null;for(let s=M.maxT;s>=M.minT;s-=1){const r=fit(s);if(r.ok){a=r;break}}
+  if(!a){const r=fit(M.minT);r.ok=false;r.max=M.minT;return r}
+  if(st.auto){a.max=a.s;return a}
+  const r=fit(Math.min(st.size,a.s));r.max=a.s;return r;
 }
+// ancho disponible para "Ciudad • Modalidad": del margen izquierdo hasta 40 px antes del botón
+function locLayout(c,st=S){c.font=`400 20px ${FAM.r}`;const bw=c.measureText(st.cta).width+24.96,bx=M.r-bw;
+  const loc=[st.ciudad.trim(),st.modal.trim()].filter(Boolean).join(' • ');return {loc,bx,bw,ok:c.measureText(loc).width<=bx-40-M.l}}
+function valid(st){return layoutTitle(ctx,st).ok&&locLayout(ctx,st).ok&&st.cargo.split('\n').length<=M.maxLines}
 
 function draw(c,k){
   c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,W);
@@ -188,24 +199,29 @@ function draw(c,k){
   const t=layoutTitle(c);c.font=`700 ${t.s}px ${FAM.b}`;c.fillStyle='#003ad7';
   t.ls.forEach((l,i)=>c.fillText(l,46.67,t.b1+i*t.s*LH));
   // botón
-  c.font=`400 20px ${FAM.r}`;const tw=c.measureText(S.cta).width,bw=Math.min(tw+24.96,560),bx=1033.32-bw;
+  const L=locLayout(c),bw=L.bw,bx=L.bx;
   c.fillStyle='#003ad7';c.beginPath();c.roundRect?c.roundRect(bx,995.68,bw,35.31,4.92):c.rect(bx,995.68,bw,35.31);c.fill();
   c.fillStyle='#b2d2e5';fitText(c,S.cta,bx+12.48,1020.13,bw-24.96,20,400,FAM.r);
   c.fillStyle='#003ad7';
-  const loc=[S.ciudad.trim(),S.modal.trim()].filter(Boolean).join(' • ');
-  fitText(c,loc,46.67,1020.13,bx-46.67-24,20,400,FAM.r);
+  fitText(c,L.loc,M.l,1020.13,bx-40-M.l,20,400,FAM.r);
   return t;
 }
 function fitText(c,txt,x,y,maxW,size,wt,fam){let s=size;c.font=`${wt} ${s}px ${fam}`;while(s>10&&c.measureText(txt).width>maxW){s-=.5;c.font=`${wt} ${s}px ${fam}`}c.fillText(txt,x,y)}
 
-function render(){const t=draw(ctx,1);$('sizeNote').textContent=`${Math.round(t.s)} px · ${t.ls.length} ${t.ls.length===1?'línea':'líneas'}`;if(S.auto)$('size').value=Math.round(t.s)}
+function guides(c){c.save();c.setLineDash([8,6]);c.lineWidth=2;c.strokeStyle='rgba(255,40,120,.85)';[[M.l,0,M.l,W],[M.r,0,M.r,W],[M.titleR,190,M.titleR,424]].forEach(([a,b,x,y])=>{c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()});c.restore()}
+function render(){const t=draw(ctx,1);if($('guides').checked)guides(ctx);$('size').max=Math.round(t.max||M.maxT);$('sizeNote').textContent=`${Math.round(t.s)} px · ${t.ls.length} ${t.ls.length===1?'línea':'líneas'}`;if(S.auto)$('size').value=Math.round(t.s)}
 
 /* ---- UI ---- */
 const binds=['cargo','ciudad','modal'];
 function sync(){binds.forEach(k=>$(k).value=S[k]);$('auto').checked=S.auto;$('size').disabled=S.auto;$('size').value=S.size;
   $('tCampo').setAttribute('aria-pressed',S.tipo==='campo');$('tOficina').setAttribute('aria-pressed',S.tipo==='oficina');
 }
-binds.forEach(k=>$(k).addEventListener('input',e=>{S[k]=e.target.value;save();render()}));
+const LIM={cargo:['limCargo','Llegaste al límite: el cargo ya no entra en el espacio del título. Prueba con un nombre más corto.'],
+  ciudad:['limLoc','Llegaste al límite: ciudad y modalidad ya ocupan todo el ancho disponible.'],modal:['limLoc','Llegaste al límite: ciudad y modalidad ya ocupan todo el ancho disponible.']};
+binds.forEach(k=>$(k).addEventListener('input',e=>{const el=e.target,prev=S[k],nx=Object.assign({},S,{[k]:el.value});
+  if(el.value.length>prev.length&&!valid(nx)){const pos=Math.max(0,el.selectionStart-(el.value.length-prev.length));el.value=prev;el.setSelectionRange(pos,pos);$(LIM[k][0]).textContent=LIM[k][1];return}
+  $(LIM[k][0]).textContent=el.value.length>=el.maxLength?`Máximo ${el.maxLength} caracteres.`:'';S[k]=el.value;save();render()}));
+$('guides').onchange=render;
 const setTipo=t=>{S.tipo=t;save();sync();render()};
 $('tCampo').onclick=()=>setTipo('campo');$('tOficina').onclick=()=>setTipo('oficina');
 $('auto').onchange=e=>{S.auto=e.target.checked;if(!S.auto)S.size=+$('size').value;$('size').disabled=S.auto;save();render()};
