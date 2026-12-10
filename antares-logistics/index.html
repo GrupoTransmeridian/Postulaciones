@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacantes GT Antares Logistics</title>
+<meta name="claude:search" content="Generador de publicaciones de vacantes de GT Antares Logistics en formato cuadrado 1080 x 1080. Se edita el cargo, su interlineado, la ciudad y la modalidad dentro de márgenes fijos, se elige la foto (administrativo) y se descarga como JPG o PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,700&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+<style>:root{--ink-brand:#003ad7;--band-brand:#ecff5e}</style>
+</head>
+<body>
+<header class="top"><h1>Generador de vacantes</h1><span>GT Antares Logistics · post 1080 × 1080</span><a class="back" href="../">Todas las empresas</a></header>
+
+<main class="wrap">
+  <section class="stage">
+    <canvas id="cv" width="1080" height="1080" aria-label="Vista previa de la publicación"></canvas>
+  </section>
+
+  <section class="panel">
+    <div id="tipoBox">
+      <h2>Tipo de puesto</h2>
+      <div class="seg" id="tipos" role="group" aria-label="Tipo de puesto"></div>
+    </div>
+    <p class="prov" id="prov"></p>
+
+    <div>
+      <label for="cargo">Cargo que se busca</label>
+      <textarea id="cargo" rows="2" maxlength="90">Analista de Aduanas</textarea>
+      <p class="note">El tamaño se ajusta solo, hasta tres líneas. Usa Enter si quieres decidir tú dónde corta.</p>
+      <p class="note lim" id="limCargo" aria-live="polite"></p>
+    </div>
+
+    <div class="row">
+      <div><label for="ciudad">Ciudad</label><input type="text" id="ciudad" value="Lima" maxlength="45"></div>
+      <div><label for="modal">Modalidad</label><input type="text" id="modal" list="mods" value="Presencial" maxlength="30">
+        <datalist id="mods"><option value="Presencial"><option value="Híbrido"><option value="Remoto"></datalist></div>
+    </div>
+    <p class="note lim" id="limLoc" aria-live="polite" style="margin-top:-12px"></p>
+
+    <div>
+      <h2>Título</h2>
+      <label class="inl"><input type="checkbox" id="auto" checked> Tamaño automático</label>
+      <input type="range" id="size" min="52" max="88" step="1" value="88" disabled aria-label="Tamaño del título">
+      <p class="note" id="sizeNote">88 px</p>
+      <label for="lh" style="margin-top:12px">Interlineado <b id="lhVal">0.96</b></label>
+      <input type="range" id="lh" min="0.85" max="1.2" step="0.01" value="0.96">
+      <p class="note lim" id="limTit" aria-live="polite"></p>
+      <label class="inl" style="margin-top:10px"><input type="checkbox" id="guides"> Ver márgenes en la vista previa</label>
+    </div>
+
+    <details>
+      <summary>Tipografía</summary>
+      <div>
+        <div>
+          <p class="note" id="fontState">Revisando…</p>
+          <div class="btns">
+            <span class="btn file">Cargar Regular<input type="file" id="fR" accept=".otf,.ttf,.woff,.woff2" aria-label="Fuente regular"></span>
+            <span class="btn file">Cargar Bold<input type="file" id="fB" accept=".otf,.ttf,.woff,.woff2" aria-label="Fuente bold"></span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div>
+      <h2>Descargar</h2>
+      <label for="res">Resolución</label>
+      <select id="res" class="btn" style="width:100%;font-weight:400;margin-bottom:10px">
+        <option value="1">1080 × 1080 px</option>
+        <option value="2">2160 × 2160 px (alta)</option>
+      </select>
+      <div class="btns">
+        <button type="button" class="btn pri" id="dJpg">Descargar JPG</button>
+        <button type="button" class="btn peach" id="dPdf">Descargar PDF</button>
+      </div>
+      <p class="note lim" id="err" role="alert"></p>
+      <p id="msg" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="mdl" role="dialog" aria-modal="true"><div>
+  <strong>Tu imagen está lista</strong>
+  <img id="mdlImg" alt="Publicación generada">
+  <p class="note">Esta vista no permite descargas directas: haz clic derecho sobre la imagen y elige «Guardar imagen como…».</p>
+  <button type="button" class="btn" id="mdlX">Cerrar</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="../assets/empresas.js"></script>
+<script>window.EMP_ID="antares-logistics";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

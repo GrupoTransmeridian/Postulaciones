@@ -1,12 +1,14 @@
 # Generador de vacantes · Grupo Transmeridian
 
-Página para armar las publicaciones de vacantes en formato 1080 × 1080 y descargarlas en JPG o PDF.
+Generadores de publicaciones de vacantes (1080 × 1080, JPG o PDF), uno por empresa del grupo.
 
-- `index.html`: el generador completo.
-- `img/campo.jpg` e `img/oficina.jpg`: fotos base para puestos de campo y de oficina.
+- `index.html`: inicio con las 7 empresas.
+- `<empresa>/index.html`: generador de cada empresa.
+- `assets/empresas.js`: colores, posición del divisor del logo y fotos de cada empresa.
+- `assets/app.js` y `assets/app.css`: código común de todos los generadores.
+- `logos/<empresa>.svg`: capa de logos sacada de cada plantilla.
+- `img/<empresa>/<tipo>.jpg`: fotos por tipo de puesto.
 
-## Publicar con GitHub Pages
-Settings → Pages → Source: «Deploy from a branch» → rama `main`, carpeta `/ (root)` → Save.
-La página queda en `https://<usuario-u-organizacion>.github.io/<repositorio>/`.
+Para cambiar una foto, reemplaza el archivo en `img/<empresa>/` con el mismo nombre y quita `prov:true` en `assets/empresas.js`.
 
-La tipografía PP Formula no se incluye por licencia: cada persona la carga desde «Más opciones» o la usa si la tiene instalada.
+La tipografía PP Formula no se incluye por licencia: se usa si está instalada o se carga desde la sección «Tipografía».
