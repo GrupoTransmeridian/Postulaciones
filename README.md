@@ -12,3 +12,6 @@ Generadores de publicaciones de vacantes (1080 × 1080, JPG o PDF), uno por empr
 Para cambiar una foto, reemplaza el archivo en `img/<empresa>/` con el mismo nombre y quita `prov:true` en `assets/empresas.js`.
 
 La tipografía PP Formula no se incluye por licencia: se usa si está instalada o se carga desde la sección «Tipografía».
+
+## Comunicados
+- `comunicados/contrans/index.html`: editor de comunicados de GT Contrans (hoja 250 × 297 mm, exporta PDF y JPG).
