@@ -30,6 +30,8 @@ h1,h2,.btn,summary{font-family:Archivo,system-ui,sans-serif}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,24px);display:grid;gap:18px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
 .panel h2{font-size:15px;margin:0 0 8px}
 label{display:block;font-size:13px;color:var(--mut);margin:0 0 5px}
+.inl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin:0 0 4px}.inl input{width:18px;height:18px;accent-color:var(--blue)}
+input[type=range]:disabled{opacity:.45}
 input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 input[type=text],textarea{width:100%;font:16px/1.45 system-ui,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:7px;background:light-dark(#fafbfd,#0f1838);color:var(--ink)}
 #titulo{text-transform:uppercase;font-weight:600}
@@ -76,6 +78,8 @@ details>div{margin-top:10px;display:grid;gap:10px}
     </div>
     <div>
       <h2>Formato</h2>
+      <label class="inl"><input type="checkbox" id="auto"> Ajustar el tamaño a la cantidad de texto</label>
+      <p class="note" id="autoNote" style="margin:0 0 12px">Con poco texto la letra crece hasta 16 pt; con mucho baja hasta 9 pt antes de pasar a otra hoja.</p>
       <label for="tsz">Tamaño del título <b id="tszV"></b></label>
       <input type="range" id="tsz" min="10" max="22" step="0.5">
       <label for="sz" style="margin-top:10px">Tamaño del texto <b id="szV"></b></label>
@@ -83,7 +87,7 @@ details>div{margin-top:10px;display:grid;gap:10px}
       <label for="lh" style="margin-top:10px">Interlineado <b id="lhV"></b></label>
       <input type="range" id="lh" min="1" max="2" step="0.05">
       <div class="btns" style="margin-top:10px"><button type="button" class="btn" id="fmtReset">Volver al formato original</button></div>
-      <p class="note">El original es título 11 pt, texto 11 pt e interlineado 1.20. Si cambias el tamaño, el texto se vuelve a paginar solo.</p>
+      <p class="note">El original es título 11 pt, texto 11 pt e interlineado 1.20. «Volver al formato original» también apaga el ajuste automático.</p>
     </div>
     <details>
       <summary>Tipografía</summary>
@@ -123,7 +127,8 @@ details>div{margin-top:10px;display:grid;gap:10px}
 /* ===== Medidas tomadas del PPTX (puntos; 1 mm = 2.8346 pt) ===== */
 const PW=708.66, PH=841.89, INK='#003ad7';
 const T={top:135.14,left:63.85,right:644.77,bottom:755,bulletIndent:45};
-const FMT={tsz:11,sz:11,lh:1.2}; // formato original del PPTX
+const FMT={tsz:11,sz:11,lh:1.2,auto:false}; // formato original del PPTX
+const AUTO={min:9,max:16,step:0.25};
 const LOGO_SVG="\u003csvg width=\"829.9\" height=\"242.2\" viewBox=\"0 0 276.98 80.82\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" id=\"uuid-2eb5054c-ac36-4ad8-a714-e36397945f9b\" overflow=\"hidden\">\u003cdefs>\u003c/defs>\u003cpath d=\"M89.83 24.15C89.83 19.67 92.61 15.94 98.06 15.94 102.71 15.94 105.64 18.81 105.95 22.2L105.97 22.41 103.86 22.41 103.84 22.2C103.61 19.56 101.43 17.8 98.12 17.8 93.74 17.8 91.9 20.65 91.9 24.16 91.9 27.67 93.82 30.55 97.86 30.55 101.21 30.55 103.56 28.77 103.83 25.67L96.48 25.67 96.48 23.99 105.98 23.99 105.98 32.22 104.54 32.22 104.31 28.91C103.22 30.94 101.08 32.41 97.84 32.41 92.61 32.41 89.84 28.7 89.84 24.16\" fill=\"#003AD7\"/>\u003cpath d=\"M113.57 17.92 107.29 17.92 107.29 16.13 121.88 16.13 121.88 17.92 115.58 17.92 115.58 32.2 113.57 32.2 113.57 17.92Z\" fill=\"#003AD7\"/>\u003cpath d=\"M89.83 50.49C89.83 44.3 94.24 40.03 101.15 40.03 107.11 40.03 111.99 43.29 112.23 49.06L108.02 49.06C107.61 45.7 104.92 43.75 101.16 43.75 96.82 43.75 94.06 46.37 94.06 50.49 94.06 54.61 96.82 57.23 101.16 57.23 104.92 57.23 107.62 55.35 108.02 51.92L112.23 51.92C111.99 57.69 107.11 60.95 101.15 60.95 94.24 60.95 89.83 56.69 89.83 50.49\" fill=\"#003AD7\"/>\u003cpath d=\"M114.26 50.49C114.26 44.3 118.67 40.03 125.58 40.03 132.49 40.03 136.9 44.29 136.9 50.49 136.9 56.69 132.49 60.95 125.58 60.95 118.67 60.95 114.26 56.69 114.26 50.49M132.67 50.49C132.67 46.37 129.91 43.75 125.57 43.75 121.23 43.75 118.47 46.37 118.47 50.49 118.47 54.61 121.24 57.23 125.57 57.23 129.9 57.23 132.67 54.61 132.67 50.49\" fill=\"#003AD7\"/>\u003cpath d=\"M139.15 40.37 143.6 40.37 155.99 54.33 155.99 40.37 160.12 40.37 160.12 60.62 156.26 60.62 143.27 46.04 143.27 60.62 139.15 60.62 139.15 40.37Z\" fill=\"#003AD7\"/>\u003cpath d=\"M170.74 44.08 162.26 44.08 162.26 40.37 183.46 40.37 183.46 44.08 174.98 44.08 174.98 60.62 170.74 60.62 170.74 44.08Z\" fill=\"#003AD7\"/>\u003cpath d=\"M185.61 40.37 197.4 40.37C203.12 40.37 205.62 42.97 205.62 46.99 205.62 51.01 202.21 52.95 197.88 52.95L197.67 52.95 206.1 60.62 200.48 60.62 189.83 50.35 197.1 50.35C199.79 50.35 201.31 49.37 201.31 47.28 201.31 45.4 200.24 44.09 197.02 44.09L189.82 44.09 189.82 60.63 185.6 60.63 185.6 40.38Z\" fill=\"#003AD7\"/>\u003cpath d=\"M216.49 40.37 221.06 40.37 230.69 60.62 225.97 60.62 223.99 56.21 213.58 56.21 211.6 60.62 206.86 60.62 216.49 40.37ZM222.37 52.59 218.77 44.58 215.2 52.59 222.37 52.59Z\" fill=\"#003AD7\"/>\u003cpath d=\"M232.42 40.37 236.88 40.37 249.27 54.33 249.27 40.37 253.39 40.37 253.39 60.62 249.53 60.62 236.55 46.04 236.55 60.62 232.42 60.62 232.42 40.37Z\" fill=\"#003AD7\"/>\u003cpath d=\"M255.53 52.99 259.65 52.99C259.65 55.61 261.94 57.25 267.2 57.25 271.58 57.25 272.8 56.32 272.8 54.84 272.8 53.58 271.85 52.98 269.42 52.74L262.77 52.08C257.7 51.63 256.13 49.15 256.13 46.24 256.13 42.43 259.77 40.02 265.68 40.02 273 40.02 276.62 42.85 276.57 47.74L272.5 47.74C272.5 45.26 270.33 43.71 265.78 43.71 261.71 43.71 260.3 44.9 260.3 46.12 260.3 47.34 261.25 47.89 263.69 48.15L270.33 48.89C275.48 49.44 276.98 51.82 276.98 54.73 276.98 58.54 273.52 60.95 267.14 60.95 259.59 60.95 255.54 58 255.54 52.99\" fill=\"#003AD7\"/>\u003cpath d=\"M62.37 62.37 46.99 55.18 48.66 48.66 62.37 62.37Z\" fill=\"#007BFF\"/>\u003cpath d=\"M40.41 40.41 40.41 40.41 40.41 40.41 40.41 40.41Z\" fill=\"#007BFF\"/>\u003cpath d=\"M33.83 25.64 32.17 32.16 18.45 18.45 33.83 25.64Z\" fill=\"#007BFF\"/>\u003cpath d=\"M62.38 18.45 55.18 33.83 48.66 32.16 62.38 18.45Z\" fill=\"#007BFF\"/>\u003cpath d=\"M25.65 46.99 32.16 48.66 32.16 48.66 18.45 62.37 25.65 46.99Z\" fill=\"#007BFF\"/>\u003cpath d=\"M40.41 40.41 40.41 40.41 40.41 40.41 40.41 40.41Z\" fill=\"#007BFF\"/>\u003cpath d=\"M40.41 40.4 40.41 40.41 40.41 40.41 40.41 40.41 40.41 40.41 40.41 40.41 40.41 40.4Z\" fill=\"#007BFF\"/>\u003cpath d=\"M40.42 40.41 40.41 40.41 40.42 40.41 40.42 40.41Z\" fill=\"#007BFF\"/>\u003cpath d=\"M48.66 48.66 48.66 48.66 40.41 40.41 80.82 40.41 48.66 48.66Z\" fill=\"#007BFF\"/>\u003cpath d=\"M40.41 80.82 32.17 48.66 40.41 40.41 40.41 40.41 40.41 80.82Z\" fill=\"#007BFF\"/>\u003cpath d=\"M40.41 40.41 0 40.41 32.16 32.16 32.17 32.16 32.17 32.16 40.41 40.41Z\" fill=\"#007BFF\"/>\u003cpath d=\"M40.41 40.41 40.41 0 48.66 32.16 40.41 40.41Z\" fill=\"#007BFF\"/>\u003cpath d=\"M62.37 62.37 48.66 48.66 48.66 48.65 48.66 48.65 55.18 46.99 62.37 62.37Z\" fill=\"#003AD7\"/>\u003cpath d=\"M32.16 32.16 25.65 33.83 18.45 18.45 32.16 32.16Z\" fill=\"#003AD7\"/>\u003cpath d=\"M62.38 18.45 48.66 32.16 48.66 32.16 46.99 25.64 62.38 18.45Z\" fill=\"#003AD7\"/>\u003cpath d=\"M33.84 55.18 18.45 62.37 32.16 48.66 33.84 55.18Z\" fill=\"#003AD7\"/>\u003cpath d=\"M80.82 40.41 40.41 40.41 48.66 32.16 80.82 40.41Z\" fill=\"#003AD7\"/>\u003cpath d=\"M40.41 40.41 40.41 40.41 32.17 32.16 32.17 32.16 40.41 0 40.41 40.41Z\" fill=\"#003AD7\"/>\u003cpath d=\"M40.41 80.82 40.41 40.41 40.42 40.41 48.66 48.66 40.41 80.82Z\" fill=\"#003AD7\"/>\u003cpath d=\"M32.17 48.66 32.16 48.66 0 40.41 40.41 40.41 32.17 48.66Z\" fill=\"#003AD7\"/>\u003c/svg>";
 const EMPRESA='GT Contrans';
 const KEY='gt-comunicado-contrans-v1';
@@ -144,7 +149,7 @@ Reiteramos nuestro compromiso de mantenerlos informados ante cualquier cambio re
 Atentamente,`;
 
 const $=id=>document.getElementById(id);
-let S=Object.assign({t:EJ_T,b:EJ_B},FMT);
+let S=Object.assign({t:EJ_T,b:EJ_B},FMT,{auto:true});
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s.t==='string'&&typeof s.b==='string')S=Object.assign({},FMT,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 $('titulo').value=S.t;$('cuerpo').value=S.b;
@@ -224,7 +229,17 @@ function drawPage(c,k,ops){
 }
 /* ===== Vista previa ===== */
 let PAGES=[];
+// modo automático: el tamaño más grande (texto y título iguales, como el original) que no agrega hojas
+function autoFit(){
+  const at=s=>{S.sz=s;S.tsz=s;return paginate().length};
+  const need=at(AUTO.min);let lo=AUTO.min,hi=AUTO.max;
+  if(at(hi)<=need){S.sz=S.tsz=hi;return}
+  while(hi-lo>AUTO.step){const m=Math.round(((lo+hi)/2)/AUTO.step)*AUTO.step;if(m===lo||m===hi)break;if(at(m)<=need)lo=m;else hi=m}
+  S.sz=S.tsz=lo;
+}
 function render(){
+  if(S.auto){autoFit();$('tsz').value=S.tsz;$('sz').value=S.sz;save()}
+  $('tsz').disabled=$('sz').disabled=!!S.auto;$('auto').checked=!!S.auto;
   PAGES=paginate();const box=$('pages');const n=PAGES.length;
   while(box.children.length>n)box.lastChild.remove();
   while(box.children.length<n){const d=document.createElement('div');d.className='pg';
@@ -247,6 +262,7 @@ for(const el of [$('titulo'),$('cuerpo')])el.addEventListener('paste',e=>{const 
 $('brk').onclick=()=>{const el=$('cuerpo'),a=el.selectionStart;const before=el.value.slice(0,a);const ins=(before&&!before.endsWith('\n')?'\n':'')+'---\n';el.setRangeText(ins,a,el.selectionEnd,'end');el.focus();el.dispatchEvent(new Event('input'))};
 const syncFmt=()=>{$('tsz').value=S.tsz;$('sz').value=S.sz;$('lh').value=S.lh};syncFmt();
 for(const k of ['tsz','sz','lh'])$(k).addEventListener('input',e=>{S[k]=+e.target.value;save();render()});
+$('auto').onchange=e=>{S.auto=e.target.checked;save();render()};
 $('fmtReset').onclick=()=>{Object.assign(S,FMT);syncFmt();save();render()};
 $('clr').onclick=()=>{$('titulo').value='';$('cuerpo').value='';S.t='';S.b='';save();render();$('titulo').focus()};
 new ResizeObserver(later).observe($('pages'));
