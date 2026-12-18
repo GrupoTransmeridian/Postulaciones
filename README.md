@@ -14,4 +14,4 @@ Para cambiar una foto, reemplaza el archivo en `img/<empresa>/` con el mismo nom
 La tipografía PP Formula no se incluye por licencia: se usa si está instalada o se carga desde la sección «Tipografía».
 
 ## Comunicados
-- `comunicados/contrans/index.html`: editor de comunicados de GT Contrans (formatos original 250 × 297 mm, A4, 1080 × 1080, 1080 × 1350 y 1080 × 1920; exporta PDF y JPG).
+- `comunicados/contrans/index.html`: editor de comunicados de GT Contrans (formato ajustado al texto, original 250 × 297 mm, A4, 1080 × 1080, 1080 × 1350 y 1080 × 1920; exporta PDF y JPG).
