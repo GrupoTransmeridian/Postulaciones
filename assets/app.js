@@ -1,22 +1,25 @@
 /* Generador de vacantes · Grupo Transmeridian
-   Plantilla 1080 × 1080 (modelo «Recurso_1Mp»): zona de color con logo de la empresa, cargo,
-   foto con caja de descripción editable, ciudad y modalidad, botón y logo del grupo. */
+   Plantilla 1080 × 1080 (modelo «Recurso_3Mp»): arriba, sobre gris, el logo del grupo, el cargo,
+   la descripción editable y el botón; al centro la foto; abajo la franja de la empresa con
+   ciudad, modalidad y su logo. Solo cambian el color y el logo según la empresa. */
 {
 const W = 1080;
 const E = window.EMPRESAS[window.EMP_ID], C = E.c, SLUG = window.EMP_ID;
 
 /* ---- medidas del modelo ---- */
+const BLUE = '#003ad7', ACERO = '#b2d2e5', GRIS = '#efefef';
 const G = {
-  band: { y: 0, h: 407.95 },
-  photo: { y: 407.95, h: 520.15 },
-  foot: { y: 928.1, h: 139.7 },
-  strip: { y: 1067.8, h: 12.2 },
-  l: 46.67, r: 1033.33,
-  sub: { x: 46.67, y: 164.64, size: 22.96 },
-  title: { lastBase: 367.35, top: 192, max: 88, min: 46, maxLines: 3 },
-  box: { x: 47.43, w: 554.86, bottom: 902.1, r: 5.65, pad: 14.58, head: 30.91, gap: 46, line: 23, padB: 20.38, size: 16.59, maxLines: 6, top: 430 },
-  loc: { x: 47.29, y: 983.93, size: 28.5, maxW: 590 },
-  cta: { x: 47.29, y: 1002.35, h: 35.82, r: 5.63, size: 17.75, padX: 11.5, base: 1026.3 }
+  top: { y: 0, h: 508.37 },
+  photo: { y: 508.37, h: 457.03 },
+  foot: { y: 965.4, h: 97.83 },
+  strip: { y: 1063.23, h: 16.77 },
+  l: 46.69, r: 1033.33,
+  sub: { x: 46.69, y: 145.6, size: 22.83 },
+  title: { capTop: 180.4, max: 72, min: 40, maxLines: 3, gapDesc: 61.7, gapCta: 56 },
+  desc: { size: 23, line: 29, maxLines: 3, gapCta: 27.5 },
+  limitBottom: 484,
+  loc: { x: 46.7, y: 1025.78, size: 26.8, maxW: 620 },
+  cta: { x: 45.15, y: 433.56, h: 42.64, r: 4.9, size: 23, padL: 16.66, padR: 22, base: 462.7 }
 };
 const SUB = 'ESTAMOS BUSCANDO TALENTO', CTA = 'Conoce la vacante y postula';
 
@@ -31,11 +34,11 @@ const src = (f, thumb) => `../img/${f.dir}/${thumb ? 't/' : ''}${f.id}.jpg`;
 const DEF = {
   cargo: E.def.cargo, ciudad: 'Lima', modal: 'Presencial',
   foto: SLUG + '/' + E.def.foto, fy: 0.3, flip: false,
-  descOn: true, descTit: 'Descripción del puesto:',
+  descOn: true,
   desc: 'Escribe aquí las funciones principales, los requisitos o lo que hace especial a este puesto.',
-  auto: true, size: 88, lh: 1.09
+  auto: true, size: 72, lh: 1.15
 };
-const KEY = 'gt-vacantes-v2-' + SLUG;
+const KEY = 'gt-vacantes-v3-' + SLUG;
 let S = Object.assign({}, DEF);
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) for (const k in DEF) if (k in s) S[k] = s[k]; } catch (e) {}
 if (!FOTOS.some(f => f.key === S.foto)) S.foto = DEF.foto;
@@ -62,35 +65,33 @@ function wrap(c, text, maxW) {
   }
   return out;
 }
+function blockLayout(c, st, s) {
+  const T = G.title, D = G.desc, cap = capH(FAM.b, 700);
+  c.font = `700 ${s}px ${FAM.b}`;
+  const ls = wrap(c, st.cargo.trim() || ' ', G.r - G.l), mw = Math.max(...ls.map(l => c.measureText(l).width));
+  const b1 = T.capTop + cap * s, last = b1 + (ls.length - 1) * s * st.lh;
+  c.font = `400 ${D.size}px ${FAM.r}`;
+  const dl = st.descOn && st.desc.trim() ? wrap(c, st.desc.trim(), G.r - G.l) : [];
+  const d1 = last + T.gapDesc, dLast = d1 + (dl.length - 1) * D.line;
+  const ctaY = dl.length ? dLast + D.gapCta : last + T.gapCta;
+  const fits = ctaY + G.cta.h <= G.limitBottom;
+  return { s, ls, b1, lh: st.lh, dl, d1, ctaY, ok: ls.length <= T.maxLines && mw <= G.r - G.l + .5 && dl.length <= D.maxLines && fits, descOk: dl.length <= D.maxLines };
+}
 function layoutTitle(c, st = S) {
-  const T = G.title, text = st.cargo.trim() || ' ', maxW = G.r - G.l, cap = capH(FAM.b, 700);
-  const fit = s => {
-    c.font = `700 ${s}px ${FAM.b}`;
-    const ls = wrap(c, text, maxW), mw = Math.max(...ls.map(l => c.measureText(l).width));
-    const b1 = T.lastBase - (ls.length - 1) * s * st.lh;
-    return { s, ls, b1, lh: st.lh, ok: ls.length <= T.maxLines && mw <= maxW + .5 && b1 - cap * s >= T.top };
-  };
-  let a = null; for (let s = T.max; s >= T.min; s -= 1) { const r = fit(s); if (r.ok) { a = r; break; } }
-  if (!a) { for (let s = T.min - 1; s >= 24; s--) { const r = fit(s); if (r.ok) { r.ok = false; r.max = T.min; return r; } } const r = fit(24); r.ok = false; r.max = T.min; return r; }
+  const T = G.title;
+  let a = null; for (let s = T.max; s >= T.min; s -= 1) { const r = blockLayout(c, st, s); if (r.ok) { a = r; break; } }
+  if (!a) { const r = blockLayout(c, st, T.min); r.ok = false; r.max = T.min; return r; }
   if (st.auto) { a.max = a.s; return a; }
-  const r = fit(Math.min(st.size, a.s)); r.max = a.s; return r;
+  const r = blockLayout(c, st, Math.min(st.size, a.s)); r.max = a.s; return r;
 }
-function boxLayout(c, st = S) {
-  const B = G.box; c.font = `400 ${B.size}px ${FAM.r}`;
-  const head = st.descTit.trim(), maxW = B.w - 2 * B.pad;
-  const ls = st.desc.trim() ? wrap(c, st.desc.trim(), maxW) : [];
-  const headOk = !head || c.measureText(head).width <= maxW;
-  const h = B.head + (head && ls.length ? B.gap : 0) + (ls.length ? (ls.length - 1) * B.line : 0) + B.padB;
-  const y = B.bottom - h;
-  return { ls, head, h, y, ok: ls.length <= B.maxLines && headOk && y >= B.top };
-}
+const descLayout = (c, st = S) => { const t = layoutTitle(c, st); return { ls: t.dl, ok: t.descOk && t.ok }; };
 function locLayout(c, st = S) {
   c.font = `400 ${G.loc.size}px ${FAM.r}`;
   const loc = [st.ciudad.trim(), st.modal.trim()].filter(Boolean).join(' • ');
   return { loc, ok: c.measureText(loc).width <= G.loc.maxW };
 }
 function valid(st) {
-  return layoutTitle(ctx, st).ok && locLayout(ctx, st).ok && st.cargo.split('\n').length <= G.title.maxLines && (!st.descOn || boxLayout(ctx, st).ok);
+  return layoutTitle(ctx, st).ok && locLayout(ctx, st).ok && st.cargo.split('\n').length <= G.title.maxLines && descLayout(ctx, st).ok;
 }
 
 /* ---- dibujo ---- */
@@ -105,8 +106,8 @@ function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y
 
 function draw(c, k, live) {
   c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, W);
-  // zona de color
-  c.fillStyle = C.band; c.fillRect(0, G.band.y, W, G.band.h);
+  // zona superior del grupo
+  c.fillStyle = GRIS; c.fillRect(0, G.top.y, W, G.top.h);
   // foto (con fundido en la vista previa)
   c.fillStyle = '#dfe3ea'; c.fillRect(0, G.photo.y, W, G.photo.h);
   const cur = IMG[S.foto];
@@ -116,61 +117,54 @@ function draw(c, k, live) {
     if (cur) drawPhoto(c, cur, e);
   } else if (cur) drawPhoto(c, cur, 1);
   else { c.fillStyle = '#7a8094'; c.font = `400 26px ${FAM.r}`; c.textAlign = 'center'; c.fillText('Cargando foto…', W / 2, G.photo.y + G.photo.h / 2); c.textAlign = 'start'; }
-  // caja azul con la descripción
-  if (S.descOn) {
-    const B = G.box, L = boxLayout(c);
-    c.save(); c.globalAlpha = .8; c.fillStyle = C.strip; rr(c, B.x, L.y, B.w, L.h, B.r); c.fill(); c.restore();
-    c.fillStyle = C.pill; c.font = `400 ${B.size}px ${FAM.r}`; c.textBaseline = 'alphabetic';
-    let y = L.y + B.head;
-    if (L.head) { c.fillText(L.head, B.x + B.pad, y); if (L.ls.length) y += B.gap; }
-    L.ls.forEach((l, i) => c.fillText(l, B.x + B.pad, y + i * B.line));
-  }
-  // pie gris
-  c.fillStyle = '#efefef'; c.fillRect(0, G.foot.y, W, G.foot.h);
+  // franja de la empresa
+  c.fillStyle = C.soft; c.fillRect(0, G.foot.y, W, G.foot.h);
   c.fillStyle = C.strip; c.fillRect(0, G.strip.y, W, G.strip.h);
   // logos
-  if (LOGO) c.drawImage(LOGO, 0, 0, W, W);
   if (GRUPO) c.drawImage(GRUPO, 0, 0, W, W);
-  // textos
-  c.textBaseline = 'alphabetic'; c.fillStyle = C.ink;
+  if (LOGO) c.drawImage(LOGO, 0, 0, W, W);
+  // textos del grupo (siempre en azul)
+  c.textBaseline = 'alphabetic'; c.fillStyle = BLUE;
   c.font = `400 ${G.sub.size}px ${FAM.r}`; c.fillText(SUB, G.sub.x, G.sub.y);
-  const t = layoutTitle(c); c.font = `700 ${t.s}px ${FAM.b}`; c.fillStyle = C.ink;
+  const t = layoutTitle(c); c.font = `700 ${t.s}px ${FAM.b}`;
   t.ls.forEach((l, i) => c.fillText(l, G.l, t.b1 + i * t.s * t.lh));
-  const L = locLayout(c); c.fillStyle = C.loc; c.font = `400 ${G.loc.size}px ${FAM.r}`; c.fillText(L.loc, G.loc.x, G.loc.y);
+  c.font = `400 ${G.desc.size}px ${FAM.r}`;
+  t.dl.forEach((l, i) => c.fillText(l, G.l, t.d1 + i * G.desc.line));
   // botón
-  const A = G.cta; c.font = `400 ${A.size}px ${FAM.r}`; const bw = c.measureText(CTA).width + 2 * A.padX;
-  c.fillStyle = C.strip; rr(c, A.x, A.y, bw, A.h, A.r); c.fill();
-  c.fillStyle = C.pill; c.fillText(CTA, A.x + A.padX, A.base);
+  const A = G.cta, dy = t.ctaY - A.y; c.font = `400 ${A.size}px ${FAM.r}`; const bw = c.measureText(CTA).width + A.padL + A.padR;
+  c.fillStyle = BLUE; rr(c, A.x, t.ctaY, bw, A.h, A.r); c.fill();
+  c.fillStyle = ACERO; c.fillText(CTA, A.x + A.padL, A.base + dy);
+  // ciudad y modalidad, en el color de la empresa
+  const L = locLayout(c); c.fillStyle = C.loc; c.font = `400 ${G.loc.size}px ${FAM.r}`; c.fillText(L.loc, G.loc.x, G.loc.y);
   return t;
 }
 function guides(c) {
   c.save(); c.setLineDash([8, 6]); c.lineWidth = 2; c.strokeStyle = 'rgba(255,40,120,.85)';
-  [[G.l, 0, G.l, W], [G.r, 0, G.r, W], [0, G.title.top, W, G.title.top], [0, G.box.top, W, G.box.top]].forEach(([a, b, x, y]) => { c.beginPath(); c.moveTo(a, b); c.lineTo(x, y); c.stroke(); });
+  [[G.l, 0, G.l, W], [G.r, 0, G.r, W], [0, G.title.capTop, W, G.title.capTop], [0, G.limitBottom, W, G.limitBottom]].forEach(([a, b, x, y]) => { c.beginPath(); c.moveTo(a, b); c.lineTo(x, y); c.stroke(); });
   c.restore();
 }
 let raf = 0;
 function render() {
   const t = draw(ctx, 1, true);
   if ($('guides').checked) guides(ctx);
-  const box = boxLayout(ctx), okAll = t.ok && locLayout(ctx).ok && S.cargo.split('\n').length <= G.title.maxLines && (!S.descOn || box.ok) && !!IMG[S.foto];
+  const dl = descLayout(ctx), okAll = t.ok && locLayout(ctx).ok && S.cargo.split('\n').length <= G.title.maxLines && dl.ok && !!IMG[S.foto];
   $('dJpg').disabled = $('dPdf').disabled = !okAll;
   $('err').textContent = okAll || !IMG[S.foto] ? '' : 'La pieza se sale de la plantilla: acorta el cargo, la descripción, la ciudad o la modalidad. La descarga se activa cuando todo entre.';
   $('lhVal').textContent = S.lh.toFixed(2);
   $('size').max = Math.round(t.max || G.title.max);
   $('sizeNote').textContent = `${Math.round(t.s)} px · ${t.ls.length} ${t.ls.length === 1 ? 'línea' : 'líneas'}`;
   if (S.auto) $('size').value = Math.round(t.s);
-  $('descCount').textContent = S.descOn ? `${box.ls.length} de ${G.box.maxLines} líneas` : '';
+  $('descCount').textContent = S.descOn ? `${dl.ls.length} de ${G.desc.maxLines} líneas` : '';
   if (FADE) { if (performance.now() - FADE.t0 < FADE_MS) { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); } else { FADE = null; draw(ctx, 1, true); if ($('guides').checked) guides(ctx); } }
 }
 
 /* ---- formulario ---- */
-const binds = ['cargo', 'ciudad', 'modal', 'descTit', 'desc'];
+const binds = ['cargo', 'ciudad', 'modal', 'desc'];
 const LIM = {
   cargo: ['limCargo', 'Llegaste al límite: el cargo ya no entra en el espacio del título. Prueba con un nombre más corto.'],
   ciudad: ['limLoc', 'Llegaste al límite: ciudad y modalidad ya ocupan todo el ancho disponible.'],
   modal: ['limLoc', 'Llegaste al límite: ciudad y modalidad ya ocupan todo el ancho disponible.'],
-  descTit: ['limDesc', 'El título de la caja no entra en una línea.'],
-  desc: ['limDesc', `La descripción llegó al máximo de ${G.box.maxLines} líneas.`]
+  desc: ['limDesc', `La descripción llegó al máximo de ${G.desc.maxLines} líneas, o ya no deja espacio para el cargo.`]
 };
 function sync() {
   binds.forEach(k => $(k).value = S[k]);
@@ -300,7 +294,7 @@ $('mdlX').onclick = () => $('mdl').classList.remove('on');
 /* ---- arranque ---- */
 sync(); render();
 (async () => {
-  const r = await Promise.all([fileImg(`../logos/top/${SLUG}.svg`), fileImg('../logos/grupo.svg'), fileImg(src(FOTO(S.foto)))]);
+  const r = await Promise.all([fileImg(`../logos/pie/${SLUG}.svg`), fileImg('../logos/grupo-top.svg'), fileImg(src(FOTO(S.foto)))]);
   LOGO = r[0]; GRUPO = r[1]; IMG[S.foto] = r[2]; render(); initFonts();
 })();
 }
