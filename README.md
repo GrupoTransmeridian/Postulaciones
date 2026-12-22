@@ -17,6 +17,8 @@ La tipografía PP Formula no se incluye por licencia: se usa si está instalada 
 - `comunicados/contrans/index.html`: editor de comunicados de GT Contrans (formato ajustado al texto, original 250 × 297 mm, A4, 1080 × 1080, 1080 × 1350 y 1080 × 1920; exporta PDF y JPG).
 
 ## Acceso con contraseña
+La contraseña se pide solo en la portada. Las páginas de cada empresa y el editor de comunicados se abren con la sesión de la portada; si alguien entra directo sin haberla ingresado, lo lleva a la portada y luego lo devuelve.
+
 Las páginas `.html` están cifradas con [StatiCrypt](https://github.com/robinmoisson/staticrypt) (AES-256) y piden contraseña al abrirse.
 La contraseña es la misma para este sitio y para el otro generador del grupo, y la opción «Recordar en este equipo» la guarda 30 días.
 La contraseña no se guarda en este repositorio.
