@@ -302,7 +302,7 @@ $('mdlX').onclick = () => $('mdl').classList.remove('on');
 /* ---- arranque ---- */
 sync(); render();
 (async () => {
-  const r = await Promise.all([fileImg(`../logos/pie/${SLUG}.svg?v=5`), fileImg('../logos/grupo-top.svg?v=5'), fileImg(src(FOTO(S.foto)))]);
+  const r = await Promise.all([fileImg(`../logos/pie/${SLUG}.svg?v=6`), fileImg('../logos/grupo-top.svg?v=6'), fileImg(src(FOTO(S.foto)))]);
   LOGO = r[0]; GRUPO = r[1]; IMG[S.foto] = r[2]; render(); initFonts();
 })();
 }
