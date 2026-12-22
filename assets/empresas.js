@@ -1,18 +1,20 @@
-/* Configuración de cada empresa: colores tomados de las plantillas SVG, posición del divisor del logo y fotos disponibles.
-   prov: foto provisional (falta la definitiva). src:null = foto pendiente, no se puede descargar. */
+/* Configuración de cada empresa: colores de la plantilla (band = zona superior, ink = cargo, loc = ciudad,
+   strip = caja, botón y franja inferior, pill = texto sobre la caja) y fotos disponibles.
+   Las fotos de CORPORATIVO están disponibles en todas las empresas. */
+window.CORPORATIVO=[{"id": "contabilidad", "label": "Contabilidad"}, {"id": "finanzas", "label": "Finanzas"}, {"id": "gestion-de-personas", "label": "Gestión de personas"}, {"id": "jefatura", "label": "Jefatura"}, {"id": "marketing", "label": "Marketing"}, {"id": "practicante", "label": "Practicante"}, {"id": "ti", "label": "TI"}];
 window.EMPRESAS={
- 'antares-aduanas':{name:'GT Antares Aduanas',lineX:822,c:{ink:'#003ad7',loc:'#003ad7',band:'#ffcd8a',strip:'#003ad7',pill:'#b2d2e5'},
-   fotos:[{id:'campo',label:'Campo',src:'campo.jpg',crop:{zoom:1.08,fx:.53,fy:0}},{id:'oficina',label:'Oficina',src:'oficina.jpg',crop:{zoom:1,fx:.5,fy:.25}}]},
- 'antares-logistics':{name:'GT Antares Logistics',lineX:822,c:{ink:'#003ad7',loc:'#003ad7',band:'#ecff5e',strip:'#003ad7',pill:'#b2d2e5'},
-   fotos:[{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',crop:{zoom:1,fx:.5,fy:.25}}]},
- 'transportes-meridian':{name:'GT Transportes Meridian',lineX:722.26,c:{ink:'#003ad7',loc:'#003ad7',band:'#98bafa',strip:'#003ad7',pill:'#b2d2e5'},
-   fotos:[{id:'conductor',label:'Conductor',src:'conductor.jpg',crop:{zoom:1,fx:.5,fy:.15}},{id:'operativo',label:'Operativo',src:'operativo.jpg',crop:{zoom:1.08,fx:.53,fy:0}},{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',crop:{zoom:1,fx:.5,fy:.25}}]},
- 'mercator-peru':{name:'Mercator Perú',lineX:799.13,c:{ink:'#ce0028',loc:'#9a0000',band:'#fd7386',strip:'#9a0000',pill:'#ffa4b3'},
-   fotos:[{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',crop:{zoom:1,fx:.5,fy:.25}}]},
- 'contrans':{name:'GT Contrans',lineX:790.87,c:{ink:'#003ad7',loc:'#003ad7',band:'#76f0eb',strip:'#003ad7',pill:'#b2d2e5'},
-   fotos:[{id:'operativo',label:'Operativo',src:'operativo.jpg',crop:{zoom:1.08,fx:.53,fy:0}},{id:'oficina',label:'Oficina',src:'oficina.jpg',crop:{zoom:1,fx:.5,fy:.25}}]},
- 'transmeridian':{name:'Transmeridian',lineX:696.63,c:{ink:'#440084',loc:'#440084',band:'#b098df',strip:'#440084',pill:'#e4d2ff'},
-   fotos:[{id:'oficina',label:'Oficina',src:'oficina.jpg',crop:{zoom:1,fx:.5,fy:.25}}]},
- 'mercator-bolivia':{name:'Mercator Bolivia',lineX:799.13,c:{ink:'#004846',loc:'#004846',band:'#3ccb8d',strip:'#004846',pill:'#c0f7c4'},
-   fotos:[{id:'administrativo',label:'Administrativo',src:'administrativo.jpg',crop:{zoom:1,fx:.5,fy:.25}}]}
+ 'antares-aduanas':{name:"GT Antares Aduanas",c:{ink:'#003ad7',loc:'#003ad7',band:'#ffcd8a',strip:'#003ad7',pill:'#b2d2e5'},def:{foto:'despachador-de-aduanas',cargo:"Analista de\nAduanas"},
+   fotos:[{"id": "asistente-de-despacho", "label": "Asistente de despacho"}, {"id": "asistente-de-exportacion", "label": "Asistente de exportación"}, {"id": "despachador-de-aduanas", "label": "Despachador de aduanas"}, {"id": "sectorista-de-exportacion", "label": "Sectorista de exportación"}, {"id": "sectorista-de-importacion", "label": "Sectorista de importación"}, {"id": "supervisora-de-operaciones-aduaneras", "label": "Supervisora de operaciones aduaneras"}]},
+ 'antares-logistics':{name:"GT Antares Logistics",c:{ink:'#003ad7',loc:'#003ad7',band:'#ecff5e',strip:'#003ad7',pill:'#b2d2e5'},def:{foto:'asistente-de-documentacion',cargo:"Asistente de documentación"},
+   fotos:[{"id": "asistente-de-documentacion", "label": "Asistente de documentación"}, {"id": "auxiliar-de-documentos", "label": "Auxiliar de documentos"}, {"id": "coordinador-de-operaciones-logisticas", "label": "Coordinador de operaciones logísticas"}, {"id": "ejecutivo-comercial", "label": "Ejecutivo comercial"}, {"id": "gestion-de-personas", "label": "Gestión de personas"}, {"id": "practicante-profesional", "label": "Practicante profesional"}]},
+ 'transportes-meridian':{name:"GT Transportes Meridian",c:{ink:'#003ad7',loc:'#003ad7',band:'#98bafa',strip:'#003ad7',pill:'#b2d2e5'},def:{foto:'analista-de-monitoreo',cargo:"Analista de monitoreo"},
+   fotos:[{"id": "analista-de-monitoreo", "label": "Analista de monitoreo"}, {"id": "conductor-de-transporte-de-carga", "label": "Conductor de transporte de carga"}, {"id": "conductor", "label": "Conductor"}, {"id": "coordinador-de-transporte", "label": "Coordinador de transporte"}, {"id": "gestion-de-personas", "label": "Gestión de personas"}, {"id": "tecnico-de-mantenimiento", "label": "Técnico de mantenimiento"}]},
+ 'mercator-peru':{name:"Mercator Perú",c:{ink:'#ce0028',loc:'#9a0000',band:'#fd7386',strip:'#9a0000',pill:'#ffa4b3'},def:{foto:'asistente-de-documentacion',cargo:"Asistente de documentación"},
+   fotos:[{"id": "asistente-de-documentacion", "label": "Asistente de documentación"}, {"id": "coordinador-de-operaciones", "label": "Coordinador de operaciones"}, {"id": "ejecutivo-de-atencion-al-cliente", "label": "Ejecutivo de atención al cliente"}]},
+ 'contrans':{name:"GT Contrans",c:{ink:'#003ad7',loc:'#003ad7',band:'#76f0eb',strip:'#003ad7',pill:'#b2d2e5'},def:{foto:'asistente-administrativo',cargo:"Asistente administrativo"},
+   fotos:[{"id": "asistente-administrativo", "label": "Asistente administrativo"}, {"id": "auxiliar-de-almacen", "label": "Auxiliar de almacén"}, {"id": "ejecutivo-comercial", "label": "Ejecutivo comercial"}, {"id": "gerente-o-jefe", "label": "Gerente o jefe"}, {"id": "inspector-de-contenedores", "label": "Inspector de contenedores"}, {"id": "jefe-de-operaciones", "label": "Jefe de operaciones"}, {"id": "operador-de-almacen", "label": "Operador de almacén"}, {"id": "operador-de-montacargas", "label": "Operador de montacargas"}, {"id": "supervisor-de-operaciones-logisticas", "label": "Supervisor de operaciones logísticas"}]},
+ 'transmeridian':{name:"Transmeridian",c:{ink:'#440084',loc:'#440084',band:'#b098df',strip:'#440084',pill:'#e4d2ff'},def:{foto:'asistente-administrativo',cargo:"Asistente administrativo"},
+   fotos:[{"id": "asistente-administrativo", "label": "Asistente administrativo"}, {"id": "asistente-comercial", "label": "Asistente comercial"}, {"id": "ejecutivo-de-ventas", "label": "Ejecutivo de ventas"}]},
+ 'mercator-bolivia':{name:"Mercator Bolivia",c:{ink:'#004846',loc:'#004846',band:'#3ccb8d',strip:'#004846',pill:'#c0f7c4'},def:{foto:'asistente-administrativo',cargo:"Asistente administrativo"},
+   fotos:[{"id": "asistente-administrativo", "label": "Asistente administrativo"}, {"id": "atencion-al-cliente", "label": "Atención al cliente"}, {"id": "ejecutivo-de-ventas", "label": "Ejecutivo de ventas"}]},
 };
