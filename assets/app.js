@@ -21,7 +21,7 @@ const G = {
   loc: { x: 46.7, y: 1025.78, size: 26.8, maxW: 620 },
   cta: { x: 45.15, y: 433.56, h: 42.64, r: 4.9, size: 23, padL: 16.66, padR: 22, base: 462.7 }
 };
-const SUB = 'ESTAMOS BUSCANDO TALENTO', CTA = 'Conoce la vacante y postula';
+const SUB = 'ESTAMOS BUSCANDO TALENTO';
 
 /* ---- catálogo de fotos: las de la empresa y las corporativas ---- */
 const FOTOS = [
@@ -34,7 +34,7 @@ const src = (f, thumb) => `../img/${f.dir}/${thumb ? 't/' : ''}${f.id}.jpg`;
 const DEF = {
   cargo: E.def.cargo, ciudad: 'Lima', modal: 'Presencial',
   foto: SLUG + '/' + E.def.foto, fy: 0.3, flip: false,
-  descOn: true,
+  descOn: true, cta: 'Conoce la vacante y postula',
   desc: 'Escribe aquí las funciones principales, los requisitos o lo que hace especial a este puesto.',
   auto: true, size: 72, lh: 1.15
 };
@@ -90,8 +90,13 @@ function locLayout(c, st = S) {
   const loc = [st.ciudad.trim(), st.modal.trim()].filter(Boolean).join(' • ');
   return { loc, ok: c.measureText(loc).width <= G.loc.maxW };
 }
+function ctaLayout(c, st = S) {
+  const A = G.cta; c.font = `400 ${A.size}px ${FAM.r}`;
+  const t = st.cta.trim(), w = c.measureText(t).width + A.padL + A.padR;
+  return { t, w, ok: !!t && A.x + w <= G.r };
+}
 function valid(st) {
-  return layoutTitle(ctx, st).ok && locLayout(ctx, st).ok && st.cargo.split('\n').length <= G.title.maxLines && descLayout(ctx, st).ok;
+  return ctaLayout(ctx, st).ok && layoutTitle(ctx, st).ok && locLayout(ctx, st).ok && st.cargo.split('\n').length <= G.title.maxLines && descLayout(ctx, st).ok;
 }
 
 /* ---- dibujo ---- */
@@ -131,9 +136,11 @@ function draw(c, k, live) {
   c.font = `400 ${G.desc.size}px ${FAM.r}`;
   t.dl.forEach((l, i) => c.fillText(l, G.l, t.d1 + i * G.desc.line));
   // botón
-  const A = G.cta, dy = t.ctaY - A.y; c.font = `400 ${A.size}px ${FAM.r}`; const bw = c.measureText(CTA).width + A.padL + A.padR;
-  c.fillStyle = BLUE; rr(c, A.x, t.ctaY, bw, A.h, A.r); c.fill();
-  c.fillStyle = ACERO; c.fillText(CTA, A.x + A.padL, A.base + dy);
+  const A = G.cta, dy = t.ctaY - A.y, B = ctaLayout(c);
+  if (B.t) {
+    c.fillStyle = BLUE; rr(c, A.x, t.ctaY, B.w, A.h, A.r); c.fill();
+    c.font = `400 ${A.size}px ${FAM.r}`; c.fillStyle = ACERO; c.fillText(B.t, A.x + A.padL, A.base + dy);
+  }
   // ciudad y modalidad, en el color de la empresa
   const L = locLayout(c); c.fillStyle = C.loc; c.font = `400 ${G.loc.size}px ${FAM.r}`; c.fillText(L.loc, G.loc.x, G.loc.y);
   return t;
@@ -147,7 +154,7 @@ let raf = 0;
 function render() {
   const t = draw(ctx, 1, true);
   if ($('guides').checked) guides(ctx);
-  const dl = descLayout(ctx), okAll = t.ok && locLayout(ctx).ok && S.cargo.split('\n').length <= G.title.maxLines && dl.ok && !!IMG[S.foto];
+  const dl = descLayout(ctx), okAll = ctaLayout(ctx).ok && t.ok && locLayout(ctx).ok && S.cargo.split('\n').length <= G.title.maxLines && dl.ok && !!IMG[S.foto];
   $('dJpg').disabled = $('dPdf').disabled = !okAll;
   $('err').textContent = okAll || !IMG[S.foto] ? '' : 'La pieza se sale de la plantilla: acorta el cargo, la descripción, la ciudad o la modalidad. La descarga se activa cuando todo entre.';
   $('lhVal').textContent = S.lh.toFixed(2);
@@ -159,11 +166,12 @@ function render() {
 }
 
 /* ---- formulario ---- */
-const binds = ['cargo', 'ciudad', 'modal', 'desc'];
+const binds = ['cargo', 'ciudad', 'modal', 'desc', 'cta'];
 const LIM = {
   cargo: ['limCargo', 'Llegaste al límite: el cargo ya no entra en el espacio del título. Prueba con un nombre más corto.'],
   ciudad: ['limLoc', 'Llegaste al límite: ciudad y modalidad ya ocupan todo el ancho disponible.'],
   modal: ['limLoc', 'Llegaste al límite: ciudad y modalidad ya ocupan todo el ancho disponible.'],
+  cta: ['limCta', 'Llegaste al límite: el botón ya ocupa todo el ancho disponible.'],
   desc: ['limDesc', `La descripción llegó al máximo de ${G.desc.maxLines} líneas, o ya no deja espacio para el cargo.`]
 };
 function sync() {
@@ -294,7 +302,7 @@ $('mdlX').onclick = () => $('mdl').classList.remove('on');
 /* ---- arranque ---- */
 sync(); render();
 (async () => {
-  const r = await Promise.all([fileImg(`../logos/pie/${SLUG}.svg`), fileImg('../logos/grupo-top.svg'), fileImg(src(FOTO(S.foto)))]);
+  const r = await Promise.all([fileImg(`../logos/pie/${SLUG}.svg?v=4`), fileImg('../logos/grupo-top.svg?v=4'), fileImg(src(FOTO(S.foto)))]);
   LOGO = r[0]; GRUPO = r[1]; IMG[S.foto] = r[2]; render(); initFonts();
 })();
 }
